@@ -394,8 +394,10 @@ export function LeftBoardRail({
             </p>
             <p className="font-mono text-[10px] text-[#6B7280] truncate">
               {isAuthenticated
-                ? userEmail || "Tersambung getskema"
-                : "Mode Demo Juri Lokal"}
+                ? isJudgeMode
+                  ? "Akun Juri Terverifikasi"
+                  : userEmail || "Tersambung server"
+                : "Belum masuk"}
             </p>
           </div>
           {isAuthenticated ? (

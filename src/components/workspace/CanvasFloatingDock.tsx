@@ -126,7 +126,7 @@ export function CanvasFloatingDock({
   return (
     <div
       data-skema-floating-dock="true"
-      className="pointer-events-none absolute bottom-4 left-[56%] xl:left-[54%] -translate-x-1/2 z-20 flex flex-col items-center gap-2 max-w-[calc(100%-240px)]"
+      className="pointer-events-none absolute bottom-4 right-4 2xl:right-auto 2xl:left-1/2 2xl:-translate-x-1/2 z-20 flex flex-col items-end 2xl:items-center gap-2 max-w-[calc(100%-220px)]"
     >
       <div
         role="toolbar"

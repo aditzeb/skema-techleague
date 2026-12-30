@@ -5,8 +5,8 @@ export interface TeamMember {
   readonly university: string;
   readonly universityShort: string;
   readonly universityLogoUrl: string;
-  /** Ganti dengan foto asli di public/team/<nama>.jpg saat tersedia */
-  readonly photoUrl: string;
+  /** Path foto di public/team/ — gunakan %20 jika nama file memiliki spasi */
+  readonly photoUrl: string | null;
   readonly isPlaceholderPhoto?: boolean;
   readonly initials: string;
   readonly focusArea: string;
@@ -27,10 +27,9 @@ export const COMPETITION_INSTITUTION = {
 } as const;
 
 /**
- * Daftar anggota tim peserta lomba Tech League GDGoC IPB.
+ * Daftar anggota tim peserta Tech League GDGoC IPB.
  * Untuk menambah anggota baru, cukup tambahkan objek ke array ini dan taruh
- * fotonya di `public/team/` — tata letak grid otomatis menyesuaikan simetris
- * untuk 1, 2, 3, maupun 4 anggota di desktop dan mobile.
+ * fotonya di `public/team/` — tata letak grid otomatis seimbang untuk 1–4 anggota.
  */
 export const TEAM_MEMBERS: readonly TeamMember[] = [
   {
@@ -40,10 +39,10 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     university: "Universitas Kristen Indonesia Tomohon",
     universityShort: "UKIT",
     universityLogoUrl: "/logos/ukit-official.png",
-    photoUrl: "/team/art-rotinsulu-placeholder.svg",
-    isPlaceholderPhoto: true,
+    photoUrl: "/team/Art%20Rotinsulu.jpeg",
+    isPlaceholderPhoto: false,
     initials: "AR",
-    focusArea: "Arsitektur Agen AI, Kanvas Interaktif, HITL & Kompositor Video",
+    focusArea: "Pengembangan AI Papan Tulis, Kendali Manusia (HITL), Kanvas Interaktif & Ekspor Video",
     githubUrl: "https://github.com/aditzeb",
   },
   // Contoh penambahan anggota ke-2 (hapus komentar & lengkapi data saat anggota bergabung):
@@ -54,10 +53,10 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
   //   university: "Universitas Kristen Indonesia Tomohon",
   //   universityShort: "UKIT",
   //   universityLogoUrl: "/logos/ukit-official.png",
-  //   photoUrl: "/team/anggota-kedua.jpg",
+  //   photoUrl: "/team/anggota-kedua.jpg", // atau null untuk memakai bingkai inisial otomatis
   //   isPlaceholderPhoto: false,
   //   initials: "NA",
-  //   focusArea: "Desain Interaksi, Pengujian Pengguna & Dokumentasi",
+  //   focusArea: "Desain Tampilan, Pengujian Pengguna & Dokumentasi",
   //   githubUrl: "https://github.com/username",
   //   linkedinUrl: "https://linkedin.com/in/username",
   // },

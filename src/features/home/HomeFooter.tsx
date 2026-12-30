@@ -24,16 +24,16 @@ export function HomeFooter() {
               rel="noreferrer"
               className="hover:text-[#111827] transition-colors"
             >
-              Repositori GitHub Publik ↗
+              GitHub ↗
             </a>
             <a href="#akses-juri" className="hover:text-[#111827] transition-colors">
-              Panduan Uji Juri
+              Cara Uji Juri
             </a>
             <Link to="/masuk" className="hover:text-[#111827] transition-colors">
-              Mode Juri (/masuk)
+              Halaman /masuk
             </Link>
             <Link to="/screen" className="hover:text-[#111827] transition-colors">
-              Mode Smartboard (/screen)
+              Smartboard (/screen)
             </Link>
             <Link to="/remote" className="hover:text-[#111827] transition-colors">
               Remote HP (/remote)

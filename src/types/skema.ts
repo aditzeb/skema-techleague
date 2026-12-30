@@ -81,9 +81,9 @@ export const SKEMA_TEMPLATES: readonly SkemaTemplateMeta[] = [
       "Arsitektur terdistribusi, alur API, skema basis data, dan skenario kegagalan.",
     defaultMode: "deep_plan",
     placeholder:
-      "Petakan alur pembayaran QRIS idempoten dengan antrean coba ulang dan buku besar...",
+      "Petakan alur pembayaran QRIS anti-dobel dengan jalur coba ulang dan catatan transaksi...",
     samplePrompt:
-      "Gambar arsitektur checkout QRIS idempoten dengan API gateway, penyimpanan dedup, dan buku besar transaksi",
+      "Gambar alur pembayaran QRIS UMKM anti-dobel dengan gerbang API, pengecek kunci unik, dan buku besar transaksi",
   },
   {
     id: "strategy_pitch",

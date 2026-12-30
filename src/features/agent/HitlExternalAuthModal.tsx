@@ -10,9 +10,9 @@ interface HitlExternalAuthModalProps {
 }
 
 /**
- * Gerbang Persetujuan #2 — Otorisasi Aksi Eksternal / Publik:
- * Menghentikan setiap aksi publikasi (Tautan QR, Kuis Kelas Live, Kirim ke Smartboard)
- * agar manusia selalu meninjau ringkasan data publik sebelum benar-benar diterbitkan.
+ * Gerbang Persetujuan #2 — Izin Sebelum Dibagikan ke Publik:
+ * Menghentikan setiap aksi publikasi (Link QR, Kuis Kelas, Smartboard)
+ * agar pengguna selalu memeriksa ringkasan data publik sebelum terbit.
  */
 export function HitlExternalAuthModal({
   request,
@@ -61,11 +61,11 @@ export function HitlExternalAuthModal({
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10 w-full max-w-md bg-white border border-[#111827] shadow-[0_16px_48px_rgba(17,24,39,0.18)] overflow-hidden"
           >
-            {/* Header Otorisasi */}
+            {/* Header Izin Bagikan */}
             <div className="px-5 py-4 bg-[#FAF9F6] border-b border-[#E5E7EB]">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold text-[#DC2626]">
-                  GERBANG HITL #2 · OTORISASI PUBLIKASI
+                  IZIN BAGIKAN · HITL #2
                 </span>
                 <code className="font-mono text-[10px] px-1.5 py-0.5 bg-white border border-[#E5E7EB] text-[#111827]">
                   {request.toolName}
@@ -80,7 +80,7 @@ export function HitlExternalAuthModal({
               </h2>
             </div>
 
-            {/* Ringkasan Data yang Akan Diterbitkan */}
+            {/* Ringkasan Data yang Akan Dibagikan */}
             <div className="p-5 space-y-4">
               <div className="border border-[#E5E7EB] bg-[#FAF9F6] p-3.5 space-y-2 text-xs">
                 <div className="flex items-center justify-between gap-2">
@@ -99,7 +99,7 @@ export function HitlExternalAuthModal({
 
               <div className="space-y-1.5">
                 <p className="font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
-                  RINGKASAN DATA PUBLIK YANG DITERBITKAN
+                  YANG AKAN DIBAGIKAN KE PUBLIK
                 </p>
                 <ul className="space-y-1.5">
                   {request.publicDataSummary.map((line) => (

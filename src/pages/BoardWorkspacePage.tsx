@@ -197,6 +197,18 @@ function slugifyTitle(title: string): string {
   );
 }
 
+/**
+ * Menghasilkan boardId aman per-pengguna untuk 3 papan contoh juri agar panggilan
+ * Cloud Functions (streamBoardTurn, generateBoardVisual, publishBoardReplay)
+ * tidak pernah bertabrakan kepemilikan antar pengguna di Firestore.
+ */
+function resolveRemoteBoardId(boardId: string, uid?: string | null): string {
+  if (uid && boardId.startsWith("demo_juri_")) {
+    return `${boardId}_${uid.slice(0, 8)}`;
+  }
+  return boardId;
+}
+
 export function BoardWorkspacePage() {
   const { boardId: routeBoardId } = useParams<{ boardId?: string }>();
   const [searchParams] = useSearchParams();
@@ -254,8 +266,10 @@ export function BoardWorkspacePage() {
   }, [maskLabelsEnabled, revealedMaskIds]);
 
   // State Orkestrator Agen AI & 3 Gerbang HITL (Fase 3)
-  const [agentRunState, setAgentRunState] = useState<AgentRunState>("idle");
-  const [agentTraces, setAgentTraces] = useState<readonly AgentToolTraceEntry[]>([]);
+  const [agentRunState, setAgentRunState] = useState<AgentRunState>("completed");
+  const [agentTraces, setAgentTraces] = useState<readonly AgentToolTraceEntry[]>(
+    () => judgeExamples[0]?.initialTraces ?? []
+  );
   const [pendingPlan, setPendingPlan] = useState<AgentPlanProposal | null>(null);
   const [externalAuthRequest, setExternalAuthRequest] = useState<ExternalAuthRequest | null>(null);
   const [externalAuthBusy, setExternalAuthBusy] = useState(false);
@@ -407,6 +421,8 @@ export function BoardWorkspacePage() {
         const found = merged.find((b) => b.id === routeBoardId);
         if (found) {
           setActiveBoardId(found.id);
+          const matchedExample = judgeExamples.find((e) => e.id === found.id);
+          if (matchedExample) setAgentTraces(matchedExample.initialTraces);
         } else {
           const remote = await getBoardById(routeBoardId, user?.uid ?? null);
           if (!cancelled && remote) {
@@ -418,6 +434,8 @@ export function BoardWorkspacePage() {
         const qBoard = searchParams.get("board");
         if (qBoard && merged.some((b) => b.id === qBoard)) {
           setActiveBoardId(qBoard);
+          const matchedExample = judgeExamples.find((e) => e.id === qBoard);
+          if (matchedExample) setAgentTraces(matchedExample.initialTraces);
         }
       }
     })();
@@ -754,7 +772,7 @@ export function BoardWorkspacePage() {
 
       try {
         const res = await generateBoardVisualRemote({
-          boardId: board.id,
+          boardId: resolveRemoteBoardId(board.id, uidRef.current),
           visualId: op.id,
           title: op.title,
           visualPrompt: op.visualPrompt,
@@ -863,16 +881,23 @@ export function BoardWorkspacePage() {
               return next;
             });
             if (voiceEnabledRef.current) {
-              const ttsTraceId = pushTrace(
-                createTraceEntry({
-                  toolName: "sintesis_suara_id",
-                  argsSummary: `Narasi ID: "${beat.narrateOp.text.slice(0, 56)}..."`,
-                  status: "Berjalan",
-                  approvedByHuman: true,
-                  gate: "gerbang_1",
-                })
-              );
-              beatVoiceTraceIds.set(beat.id, ttsTraceId);
+              const plannedVoiceTraceId = pendingPlanTraceIdsRef.current.sintesis_suara_id;
+              if (plannedVoiceTraceId) {
+                delete pendingPlanTraceIdsRef.current.sintesis_suara_id;
+                updateTraceStatus(plannedVoiceTraceId, "Berjalan", { approvedByHuman: true });
+                beatVoiceTraceIds.set(beat.id, plannedVoiceTraceId);
+              } else {
+                const ttsTraceId = pushTrace(
+                  createTraceEntry({
+                    toolName: "sintesis_suara_id",
+                    argsSummary: `Narasi ID: "${beat.narrateOp.text.slice(0, 56)}..."`,
+                    status: "Berjalan",
+                    approvedByHuman: true,
+                    gate: "gerbang_1",
+                  })
+                );
+                beatVoiceTraceIds.set(beat.id, ttsTraceId);
+              }
             }
           }
         },
@@ -938,6 +963,14 @@ export function BoardWorkspacePage() {
           setSpeakingNarrationId(null);
         },
         onDrain: () => {
+          const leftoverVoiceId = pendingPlanTraceIdsRef.current.sintesis_suara_id;
+          if (leftoverVoiceId) {
+            delete pendingPlanTraceIdsRef.current.sintesis_suara_id;
+            updateTraceStatus(leftoverVoiceId, "Selesai", {
+              approvedByHuman: true,
+              resultSummary: "Narasi Bahasa Indonesia selesai",
+            });
+          }
           setSpeakingNarrationId(null);
           liveCursorRef.current?.scheduleIdleFade(1200);
           onDrained();
@@ -1115,7 +1148,7 @@ export function BoardWorkspacePage() {
           const uploaded = await uploadBoardPhotoAsset({
             prepared: pendingPhoto,
             uid: user?.uid ?? null,
-            boardId: board.id,
+            boardId: resolveRemoteBoardId(board.id, user?.uid),
           });
           attachedPhotoPayload = {
             visualId: uploaded.visualId,
@@ -1202,7 +1235,7 @@ export function BoardWorkspacePage() {
 
           const res = await streamBoardTurnRemote(
             {
-              boardId: board.id,
+              boardId: resolveRemoteBoardId(board.id, user.uid),
               prompt: execSpec.prompt,
               mode: proposal.mode,
               templateId: proposal.templateId,
@@ -1558,6 +1591,8 @@ export function BoardWorkspacePage() {
     setBoards((prev) =>
       prev.some((b) => b.id === example.id) ? prev : [example.board, ...prev]
     );
+    setAgentTraces(example.initialTraces);
+    setAgentRunState("completed");
     setActiveBoardId(example.id);
     navigate(`/board/${example.id}`, { replace: true });
   };
@@ -1565,6 +1600,8 @@ export function BoardWorkspacePage() {
   const handleCreateBoard = () => {
     if (isStreaming) handleStopStreaming();
     setPendingPlan(null);
+    setAgentTraces([]);
+    setAgentRunState("idle");
     const fresh = createNewBoardRecord({
       ownerId: user?.uid ?? "judge_demo_local",
       title: "Papan Tanpa Judul",
@@ -2249,7 +2286,7 @@ export function BoardWorkspacePage() {
       {/* Modals */}
       <AttachSourceModal
         open={attachModalOpen}
-        boardId={activeBoard?.id ?? ""}
+        boardId={resolveRemoteBoardId(activeBoard?.id ?? "", user?.uid)}
         isAuthenticated={Boolean(user)}
         onClose={() => setAttachModalOpen(false)}
         onAttached={(source: AttachedSourceSummary) => {
@@ -2310,7 +2347,7 @@ export function BoardWorkspacePage() {
           const captured = handleCaptureFrozenReplayPayload();
           const res = await publishBoardReplayRemote({
             action: "publish",
-            boardId: activeBoard.id,
+            boardId: resolveRemoteBoardId(activeBoard.id, user.uid),
             includeQuiz: true,
             lang: "id",
             title: activeBoard.title,
@@ -2321,14 +2358,18 @@ export function BoardWorkspacePage() {
             ...(captured?.inlineAssets ? { inlineAssets: captured.inlineAssets } : {}),
             ...(captured?.beats ? { beats: captured.beats } : {}),
           });
-          return res.shareUrl ? { shareUrl: res.shareUrl } : null;
+          return res.shareId ? { shareUrl: `${window.location.origin}/r/${res.shareId}` } : null;
         }}
         onClose={() => setExportWorksheetModalOpen(false)}
       />
 
       <ShareQrModal
         open={shareQrModalOpen}
-        board={activeBoard}
+        board={
+          activeBoard
+            ? { ...activeBoard, id: resolveRemoteBoardId(activeBoard.id, user?.uid) }
+            : null
+        }
         isAuthenticated={Boolean(user)}
         userDisplayName={profile?.displayName}
         onClose={() => setShareQrModalOpen(false)}

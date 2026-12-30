@@ -183,7 +183,7 @@ export function ExportVideoModal({
         setErrorMessage(
           err instanceof Error
             ? err.message
-            : "Tidak dapat merender video pada peramban ini. Gunakan Chrome, Edge, atau Safari."
+            : "Tidak dapat membuat video di browser ini. Gunakan Chrome, Edge, atau Safari."
         );
       }
     } finally {

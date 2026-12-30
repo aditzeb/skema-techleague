@@ -1,12 +1,20 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import type { AgentRunState, AgentToolTraceEntry } from "./agentTypes";
+import {
+  AGENT_TOOL_DEFINITIONS,
+  type AgentRunState,
+  type AgentToolTraceEntry,
+} from "./agentTypes";
 
 interface AgentActivityInspectorProps {
   readonly traces: readonly AgentToolTraceEntry[];
   readonly runState: AgentRunState;
   readonly onClearTraces?: () => void;
 }
+
+const TOOL_LABEL_MAP = Object.fromEntries(
+  AGENT_TOOL_DEFINITIONS.map((d) => [d.name, d.label])
+);
 
 function statusBadgeStyle(status: AgentToolTraceEntry["status"]): string {
   switch (status) {
@@ -62,7 +70,7 @@ export function AgentActivityInspector({
               strokeLinecap="round"
             />
           </svg>
-          <span>Aktivitas Agen · {traces.length} tool</span>
+          <span>Aktivitas Agen · {traces.length} langkah</span>
           {runningCount > 0 ? (
             <span className="font-mono text-[9.5px] text-[#2563EB]">Berjalan</span>
           ) : pendingCount > 0 ? (
@@ -88,12 +96,12 @@ export function AgentActivityInspector({
 
         <span className="font-mono text-[10px] text-[#6B7280] truncate">
           {runState === "awaiting_plan_approval"
-            ? "HITL #1"
+            ? "Izin #1"
             : runState === "awaiting_external_auth"
-              ? "HITL #2"
+              ? "Izin #2"
               : runState === "interrupted"
-                ? "HITL #3"
-                : "Inspektor"}
+                ? "Dihentikan"
+                : "Log Fitur AI"}
         </span>
       </div>
 
@@ -109,8 +117,8 @@ export function AgentActivityInspector({
             <div className="mt-2.5 max-h-56 overflow-y-auto space-y-1.5 pr-0.5">
               {traces.length === 0 ? (
                 <div className="bg-white border border-[#E5E7EB] p-2.5 text-[11px] text-[#6B7280]">
-                  Belum ada eksekusi tool pada sesi ini. Kirim instruksi atau publikasikan QR
-                  untuk memantau log tool nyata secara real-time.
+                  Belum ada langkah AI pada papan ini. Kirim pertanyaan atau bagikan QR untuk
+                  melihat catatan fitur AI secara langsung.
                 </div>
               ) : (
                 [...traces].reverse().map((entry) => (
@@ -119,10 +127,15 @@ export function AgentActivityInspector({
                     data-tool-trace={entry.toolName}
                     className="bg-white border border-[#E5E7EB] p-2.5 space-y-1"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <code className="font-mono text-[11px] font-semibold text-[#111827] truncate">
-                        {entry.toolName}
-                      </code>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="text-[11.5px] font-semibold text-[#111827] leading-snug truncate">
+                          {TOOL_LABEL_MAP[entry.toolName] ?? entry.toolName}
+                        </p>
+                        <code className="font-mono text-[9.5px] text-[#6B7280]">
+                          {entry.toolName}
+                        </code>
+                      </div>
                       <span
                         className={`font-mono text-[9.5px] px-1.5 py-0.5 border shrink-0 ${statusBadgeStyle(
                           entry.status
@@ -146,11 +159,11 @@ export function AgentActivityInspector({
                       <div className="flex items-center gap-1.5">
                         {entry.approvedByHuman ? (
                           <span className="px-1.5 py-0.2 border border-[#2563EB]/35 bg-[#EFF6FF] text-[#2563EB]">
-                            Disetujui Manusia
+                            Disetujui Pengguna
                           </span>
                         ) : (
                           <span>
-                            {entry.gate === "gerbang_2" ? "Gerbang #2" : "Gerbang #1"}
+                            {entry.gate === "gerbang_2" ? "Izin Bagikan (#2)" : "Izin Rencana (#1)"}
                           </span>
                         )}
                       </div>
@@ -169,7 +182,7 @@ export function AgentActivityInspector({
                     onClick={onClearTraces}
                     className="font-mono text-[10px] text-[#6B7280] hover:text-[#111827] cursor-pointer"
                   >
-                    Bersihkan log
+                    Bersihkan catatan
                   </button>
                 </div>
               ) : null}

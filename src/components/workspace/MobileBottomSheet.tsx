@@ -5,6 +5,8 @@ import type { CanvasDockTool } from "./CanvasFloatingDock";
 import type { SelectedCanvasTarget } from "./RightNarrationPanel";
 import type { MobileSheetSnap } from "../../hooks/useMobileViewport";
 import { useLanguage } from "../../lib/i18n";
+import { recoverBrokenLatexEscapes } from "../../lib/latexSanitizer";
+import { formatReadableMath } from "../../features/canvas/mathSvg";
 
 interface MobileBottomSheetProps {
   readonly snap: MobileSheetSnap;
@@ -29,9 +31,12 @@ interface MobileBottomSheetProps {
 }
 
 function stripRichSyntax(raw: string): string {
-  return raw
+  const recovered = recoverBrokenLatexEscapes(raw);
+  return recovered
     .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\$([^$]+)\$/g, "$1")
+    .replace(/\$([^$]+)\$/g, (_m, inner: string) => formatReadableMath(inner))
+    .replace(/\\\(([\s\S]+?)\\\)/g, (_m, inner: string) => formatReadableMath(inner))
+    .replace(/\\(?:times|frac|cdot|div)/g, (tok) => formatReadableMath(tok))
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -77,8 +82,8 @@ export function MobileBottomSheet({
 
   const selectionLabel = useMemo(() => {
     if (selectedTargets.length === 1) return selectedTargets[0].label;
-    if (selectedTargets.length > 1) return `${selectedTargets.length} selected`;
-    if (freehandStrokeCount > 0) return `Sketch (${freehandStrokeCount})`;
+    if (selectedTargets.length > 1) return `${selectedTargets.length} dipilih`;
+    if (freehandStrokeCount > 0) return `Coretan (${freehandStrokeCount})`;
     return "";
   }, [selectedTargets, freehandStrokeCount]);
 

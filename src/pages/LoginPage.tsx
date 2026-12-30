@@ -144,20 +144,19 @@ export function LoginPage() {
               className="text-3xl font-bold tracking-[-0.03em] leading-[1.15] text-[#111827]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Uji Agen AI & 3 Gerbang Kendali Manusia dalam satu klik.
+              Coba papan tulis AI dengan kendali penuh di tangan Anda.
             </h2>
             <p className="text-sm leading-6 text-[#4B5563]">
-              Tanpa formulir registrasi panjang. Ruang kerja langsung memuat 3 papan contoh
-              lengkap untuk menguji anotasi foto berpin, rumus KaTeX + TTS Indonesia,
-              ekspor video MP4 9:16, lembar kerja A4, serta Smartboard.
+              Langsung masuk dalam satu klik tanpa isi formulir. Sudah tersedia 3 papan contoh
+              siap uji: foto daun berpin, rumus matematika bersuara, dan alur QRIS UMKM.
             </p>
           </div>
 
           <div className="bg-white border border-[#E5E7EB] divide-y divide-[#E5E7EB]">
             {[
-              { code: "01", title: "Anatomi Daun Berpin", desc: "Foto spesimen + 3 pin presisi + Kuis A4 Isian Kosong" },
-              { code: "02", title: "Turunan & Perkalian KaTeX", desc: "Persamaan tajam + lingkaran rumus + suara Indonesia" },
-              { code: "03", title: "Arsitektur QRIS UMKM", desc: "Desain sistem ekonomi digital + jejak SQL idempoten" },
+              { code: "01", title: "Anatomi Daun Berpin", desc: "Foto daun + 3 pin akurat + PDF Kuis Kosong" },
+              { code: "02", title: "Turunan & Perkalian KaTeX", desc: "Rumus matematika rapi + lingkaran sorotan + suara ID" },
+              { code: "03", title: "Alur Pembayaran QRIS UMKM", desc: "Alur transaksi anti-dobel + contoh SQL + Mermaid" },
             ].map((item) => (
               <div key={item.code} className="px-4 py-3 flex items-start gap-3">
                 <span className="font-mono text-[11px] font-semibold text-[#2563EB] pt-0.5">
@@ -223,8 +222,8 @@ export function LoginPage() {
                 Masuk ke Ruang Kerja
               </h1>
               <p className="mt-2 text-sm leading-6 text-[#4B5563]">
-                Pilih Mode Juri 1-Klik untuk langsung mencoba 3 papan contoh, atau masuk dengan
-                akun Google untuk menjalankan eksekusi Cloud Functions langsung.
+                Klik Mode Juri (1-Klik) untuk langsung mencoba semua fitur AI &amp; server aktif,
+                atau masuk dengan akun Google Anda sendiri.
               </p>
             </div>
 
@@ -262,8 +261,8 @@ export function LoginPage() {
               </button>
               <p className="text-[11.5px] leading-5 text-[#4B5563]">
                 {hasJudgeEnvCredentials
-                  ? "Terhubung otomatis ke akun demo terverifikasi khusus lomba + 3 papan contoh siap uji."
-                  : "Membuka 3 papan contoh, 3 Gerbang HITL, Inspektor Tool, ekspor PDF A4 & MP4 langsung tanpa registrasi. Masuk dengan Google kapan saja untuk generasi langsung dari server."}
+                  ? "Langsung masuk ke akun demo juri terverifikasi — semua fitur AI, suara Indonesia, QR, dan Smartboard langsung aktif."
+                  : "Membuka 3 papan contoh, 3 izin kendali manusia, ekspor PDF A4 & MP4 langsung tanpa daftar."}
               </p>
             </div>
 

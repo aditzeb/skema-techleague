@@ -5,9 +5,9 @@ import { COMPETITION_INSTITUTION } from "../../data/team";
 import { useAuth } from "../../lib/auth";
 
 const NAV_LINKS = [
-  { href: "#demo-langsung", label: "Demo Langsung" },
-  { href: "#arsitektur-agen", label: "Arsitektur Agen" },
-  { href: "#artefak", label: "Artefak" },
+  { href: "#demo-langsung", label: "Coba Demo" },
+  { href: "#arsitektur-agen", label: "Cara Kerja" },
+  { href: "#hasil", label: "Hasil" },
   { href: "#tim", label: "Tim" },
 ] as const;
 
@@ -35,12 +35,12 @@ export function HomeNavbar() {
           <Link to="/" aria-label="Beranda Skema Tech League" className="inline-flex items-center shrink-0">
             <SkemaLogo variant="light" height={24} />
           </Link>
-          <span className="hidden sm:inline-flex items-center px-2 py-0.5 border border-[#E5E7EB] bg-[#FAF9F6] font-mono text-[10px] text-[#4B5563] whitespace-nowrap">
+          <span className="hidden md:inline-flex items-center px-2 py-0.5 border border-[#E5E7EB] bg-[#FAF9F6] font-mono text-[10px] text-[#4B5563] whitespace-nowrap">
             Edisi Tech League · Software Development
           </span>
         </div>
 
-        {/* Tengah: Tautan Jangkar Desktop */}
+        {/* Tengah: Tautan Ringkas */}
         <nav aria-label="Navigasi utama" className="hidden lg:flex items-center gap-6">
           {NAV_LINKS.map((item) => (
             <a
@@ -57,7 +57,7 @@ export function HomeNavbar() {
             rel="noreferrer"
             className="inline-flex items-center gap-1 text-xs font-medium text-[#4B5563] hover:text-[#111827] transition-colors whitespace-nowrap"
           >
-            <span>Repositori GitHub</span>
+            <span>GitHub</span>
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
               <path
                 d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"
@@ -70,7 +70,7 @@ export function HomeNavbar() {
           </a>
         </nav>
 
-        {/* Kanan: Tombol Mode Juri + Menu Mobile */}
+        {/* Kanan: Tombol Utama + Menu Mobile */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -78,9 +78,12 @@ export function HomeNavbar() {
             onClick={() => {
               void handleOpenJudgeMode();
             }}
-            className="inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold px-3.5 py-2 transition-colors disabled:opacity-55 cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold px-3 sm:px-3.5 py-2 transition-colors disabled:opacity-55 cursor-pointer whitespace-nowrap"
           >
-            {launching ? "Membuka..." : "Buka Mode Juri →"}
+            <span className="sm:hidden">{launching ? "Membuka..." : "Mode Juri →"}</span>
+            <span className="hidden sm:inline">
+              {launching ? "Membuka..." : "Coba Sekarang (Mode Juri) →"}
+            </span>
           </button>
 
           <button
@@ -137,7 +140,7 @@ export function HomeNavbar() {
             onClick={() => setMenuOpen(false)}
             className="block py-2 text-sm font-medium text-[#111827] hover:text-[#2563EB]"
           >
-            Repositori GitHub ↗
+            GitHub ↗
           </a>
           <div className="pt-2 border-t border-[#E5E7EB] flex items-center gap-2">
             <Link
@@ -152,7 +155,7 @@ export function HomeNavbar() {
               onClick={() => setMenuOpen(false)}
               className="flex-1 text-center border border-[#E5E7EB] py-2 text-xs font-medium text-[#4B5563]"
             >
-              Smartboard /screen
+              Smartboard
             </Link>
           </div>
         </nav>

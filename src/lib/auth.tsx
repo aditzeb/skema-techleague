@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -53,7 +54,7 @@ export function formatSkemaAuthErrorId(error: unknown): string {
     case "auth/cancelled-popup-request":
       return "Jendela masuk Google ditutup sebelum selesai.";
     case "auth/popup-blocked":
-      return "Izinkan pop-up pada peramban untuk melanjutkan masuk dengan Google.";
+      return "Izinkan pop-up di browser untuk melanjutkan masuk dengan Google.";
     case "auth/network-request-failed":
       return "Gangguan jaringan saat masuk. Periksa koneksi internet Anda.";
     default:
@@ -76,7 +77,7 @@ function buildProfileFromUser(user: User, isJudgeDemo = false): UserProfile {
 
 const LOCAL_JUDGE_PROFILE: UserProfile = {
   uid: "judge_demo_local",
-  email: "juri-demo@skema-techleague.web.app",
+  email: "juri.techleague@primevora.id",
   emailVerified: true,
   displayName: "Dewan Juri Tech League",
   photoURL: null,
@@ -88,6 +89,9 @@ const LOCAL_JUDGE_PROFILE: UserProfile = {
 export function AuthProvider({ children }: { readonly children: ReactNode }) {
   const services = getSkemaServices();
   const judgeEnvCreds = useMemo(() => loadJudgeDemoCredentials(), []);
+  const judgeLoginInFlightRef = useRef<Promise<{ readonly authenticatedBackend: boolean }> | null>(
+    null
+  );
 
   const [user, setUser] = useState<User | null>(null);
   const [isLocalJudgeSession, setIsLocalJudgeSession] = useState<boolean>(() => {
@@ -111,40 +115,75 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
   const signInWithJudgeDemo = useCallback(async (): Promise<{
     readonly authenticatedBackend: boolean;
   }> => {
-    // 1. Jika kredensial akun demo terverifikasi diatur di .env.local saat build, masuk ke Firebase Auth otomatis
-    if (services && judgeEnvCreds) {
-      try {
-        const cred = await signInWithEmailAndPassword(
-          services.auth,
-          judgeEnvCreds.email,
-          judgeEnvCreds.password
-        );
-        setUser(cred.user);
+    if (judgeLoginInFlightRef.current) {
+      return judgeLoginInFlightRef.current;
+    }
+
+    const task = (async () => {
+      if (services?.auth.currentUser) {
         try {
           window.sessionStorage.setItem(JUDGE_LOCAL_SESSION_KEY, "1");
         } catch {
           // abaikan
         }
+        setUser(services.auth.currentUser);
         setIsLocalJudgeSession(true);
         return { authenticatedBackend: true };
-      } catch {
-        // Jika gagal (misal offline), lanjutkan ke Mode Juri Lokal dengan 3 papan contoh
       }
-    }
 
-    // 2. Mode Juri Interaktif langsung terbuka tanpa hambatan registrasi (3 papan contoh + simulasi penuh HITL)
+      // Masuk otomatis ke akun demo juri terverifikasi pada Firebase Auth proyek getskema
+      if (services && judgeEnvCreds) {
+        try {
+          const cred = await signInWithEmailAndPassword(
+            services.auth,
+            judgeEnvCreds.email,
+            judgeEnvCreds.password
+          );
+          await cred.user.getIdToken(true);
+          setUser(cred.user);
+          try {
+            window.sessionStorage.setItem(JUDGE_LOCAL_SESSION_KEY, "1");
+          } catch {
+            // abaikan
+          }
+          setIsLocalJudgeSession(true);
+          return { authenticatedBackend: true };
+        } catch {
+          // Cadangan jika perangkat sedang luring total
+        }
+      }
+
+      try {
+        window.sessionStorage.setItem(JUDGE_LOCAL_SESSION_KEY, "1");
+      } catch {
+        // abaikan
+      }
+      setIsLocalJudgeSession(true);
+      return { authenticatedBackend: Boolean(services?.auth.currentUser) };
+    })();
+
+    judgeLoginInFlightRef.current = task;
     try {
-      window.sessionStorage.setItem(JUDGE_LOCAL_SESSION_KEY, "1");
-    } catch {
-      // abaikan
+      return await task;
+    } finally {
+      judgeLoginInFlightRef.current = null;
     }
-    setIsLocalJudgeSession(true);
-    return { authenticatedBackend: Boolean(services?.auth.currentUser) };
   }, [judgeEnvCreds, services]);
+
+  // Pulihkan sesi Mode Juri terautentikasi secara otomatis bila pengguna membuka /app?juri=1 langsung
+  useEffect(() => {
+    if (loading || user || !services || !judgeEnvCreds) return;
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const wantsJudge = params.get("juri") === "1" || isLocalJudgeSession;
+    if (wantsJudge) {
+      void signInWithJudgeDemo();
+    }
+  }, [isLocalJudgeSession, judgeEnvCreds, loading, services, signInWithJudgeDemo, user]);
 
   const signInWithGoogle = useCallback(async (): Promise<UserProfile> => {
     if (!services) {
-      throw new Error("Layanan autentikasi belum terkonfigurasi.");
+      throw new Error("Layanan autentikasi belum siap.");
     }
     const cred = await signInWithPopup(services.auth, services.googleProvider);
     setUser(cred.user);
@@ -154,7 +193,7 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
   const signInWithEmail = useCallback(
     async (email: string, password: string): Promise<UserProfile> => {
       if (!services) {
-        throw new Error("Layanan autentikasi belum terkonfigurasi.");
+        throw new Error("Layanan autentikasi belum siap.");
       }
       const cred = await signInWithEmailAndPassword(services.auth, email.trim(), password);
       setUser(cred.user);
@@ -177,12 +216,13 @@ export function AuthProvider({ children }: { readonly children: ReactNode }) {
   }, [services]);
 
   const isJudgeMode = useMemo(() => {
-    if (isLocalJudgeSession) return true;
     if (user?.email && judgeEnvCreds?.email) {
-      return user.email.toLowerCase() === judgeEnvCreds.email.toLowerCase();
+      if (user.email.toLowerCase() === judgeEnvCreds.email.toLowerCase()) {
+        return true;
+      }
     }
-    return false;
-  }, [isLocalJudgeSession, judgeEnvCreds?.email, user?.email]);
+    return isLocalJudgeSession && !user;
+  }, [isLocalJudgeSession, judgeEnvCreds?.email, user]);
 
   const profile = useMemo<UserProfile | null>(() => {
     if (user) {

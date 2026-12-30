@@ -1,20 +1,39 @@
+import { useState } from "react";
 import { COMPETITION_INSTITUTION, TEAM_MEMBERS, type TeamMember } from "../../data/team";
 
 function TeamPhotoFrame({ member }: { readonly member: TeamMember }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const showRealPhoto =
+    Boolean(member.photoUrl) && !member.isPlaceholderPhoto && !imgFailed;
+
   return (
     <div className="relative aspect-[4/5] w-full bg-[#F3F4F6] border-b border-[#E5E7EB] overflow-hidden">
-      <img
-        src={member.photoUrl}
-        alt={`Foto profil ${member.name} — ${member.university}`}
-        className={`w-full h-full ${
-          member.isPlaceholderPhoto ? "object-contain" : "object-cover"
-        }`}
-      />
-      {member.isPlaceholderPhoto ? (
-        <span className="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-white/90 border border-[#E5E7EB] font-mono text-[9.5px] uppercase tracking-wider text-[#6B7280]">
-          Slot Foto · {member.initials}
-        </span>
-      ) : null}
+      {showRealPhoto && member.photoUrl ? (
+        <img
+          src={member.photoUrl}
+          alt={`Foto ${member.name} — ${member.university}`}
+          onError={() => setImgFailed(true)}
+          className="w-full h-full object-cover object-top"
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-[#F3F4F6] text-[#6B7280] select-none">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="24" r="11" stroke="#9CA3AF" strokeWidth="1.5" />
+            <path
+              d="M14 54C15.5 43.5 22.8 38 32 38C41.2 38 48.5 43.5 50 54"
+              stroke="#9CA3AF"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span
+            className="font-mono text-lg font-semibold tracking-[0.14em] text-[#4B5563]"
+            aria-hidden="true"
+          >
+            {member.initials}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

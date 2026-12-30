@@ -44,7 +44,7 @@ const ID_ERROR_MESSAGES: Record<SkemaApiErrorCode, string> = {
   DISPOSABLE_EMAIL_BLOCKED:
     "Domain email sementara tidak didukung. Gunakan email standar atau masuk dengan Google.",
   APP_CHECK_REQUIRED:
-    "Muat ulang halaman Skema di peramban Anda untuk menyegarkan sesi.",
+    "Muat ulang halaman Skema di browser Anda untuk menyegarkan sesi.",
   UNAUTHENTICATED:
     "Silakan masuk lewat Mode Juri atau Google terlebih dahulu untuk menjalankan eksekusi agen langsung.",
   UNKNOWN:

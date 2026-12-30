@@ -235,7 +235,7 @@ export function buildTopicAwareQuickChips(
             id: "pin-detail",
             label: qc.pinDetail,
             prompt:
-              "Tambahkan 1–2 pin penanda tambahan pada bagian penting lain di foto tanpa mengganti gambar.",
+              "Tambahkan 1–2 pin penunjuk tambahan pada bagian penting lain di foto tanpa mengganti gambar.",
           }
         : {
             id: "another-example",
@@ -255,41 +255,68 @@ export function buildTopicAwareQuickChips(
     ];
   }
 
+  if (templateId === "study_math") {
+    return [
+      {
+        id: "another-example",
+        label: qc.anotherExample,
+        prompt: "Tambahkan 1 contoh soal lain lengkap dengan langkah penyelesaian dan rumus KaTeX.",
+      },
+      {
+        id: "analogy",
+        label: qc.analogy,
+        prompt: "Tambahkan catatan analogi sederhana agar rumus ini mudah diingat siswa.",
+      },
+      {
+        id: "class-quiz",
+        label: qc.classQuiz,
+        prompt: "Tambahkan 1 kartu kuis singkat dengan soal latihan dari materi ini.",
+      },
+    ];
+  }
+
   if (templateId === "system_design") {
     return [
       {
-        id: "failure",
-        label: qc.stressTest,
-        prompt: "Tambahkan jalur pemulihan kegagalan, timeout, dan pemeriksaan keamanan pada arsitektur ini.",
+        id: "another-example",
+        label: qc.anotherExample,
+        prompt: "Tambahkan contoh skenario transaksi nyata langkah demi langkah pada alur ini.",
       },
       {
-        id: "deeper",
-        label: qc.goDeeper,
-        prompt: "Perdalam komponen bottleneck utama dan uraikan antrean serta penyimpanannya.",
+        id: "failure",
+        label: qc.stressTest,
+        prompt: "Tambahkan jalur penanganan saat koneksi putus atau timeout pada alur ini.",
       },
       {
         id: "trace",
         label: qc.codeTrace,
-        prompt: "Tambahkan simpul jejak SQL atau pseudocode singkat yang menunjukkan transisi status kritis.",
+        prompt: "Tambahkan contoh kode SQL singkat yang menunjukkan pencatatan transaksi aman.",
       },
     ];
   }
 
   return [
+    hasBoardImage
+      ? {
+          id: "pin-detail",
+          label: qc.pinDetail,
+          prompt:
+            "Tambahkan 1–2 pin penunjuk tambahan pada bagian penting lain di foto tanpa mengganti gambar.",
+        }
+      : {
+          id: "another-example",
+          label: qc.anotherExample,
+          prompt: "Tambahkan 1 contoh soal lain langkah demi langkah berdasarkan materi ini.",
+        },
     {
       id: "class-quiz",
       label: qc.classQuiz,
-      prompt: "Tambahkan kartu kuis kelas singkat yang menguji konsep utama papan ini lengkap dengan pembahasannya.",
+      prompt: "Tambahkan kartu kuis kelas singkat yang menguji pemahaman materi papan ini.",
     },
     {
       id: "analogy",
       label: qc.analogy,
-      prompt: "Tambahkan kartu catatan analogi sehari-hari agar konsep ini cepat dipahami.",
-    },
-    {
-      id: "deeper",
-      label: qc.goDeeper,
-      prompt: "Perdalam mekanisme terpenting di papan ini langkah demi langkah tanpa menghapus elemen yang ada.",
+      prompt: "Tambahkan catatan analogi sehari-hari agar konsep ini cepat dipahami.",
     },
   ];
 }
@@ -689,12 +716,12 @@ export function RightNarrationPanel({
         />
       ) : null}
 
-      {/* Area Gulir Penjelasan (pb-8 agar teks terbawah tidak pernah terpotong chip cepat!) */}
+      {/* Area Gulir Penjelasan (pb-12 agar teks terbawah tidak pernah terpotong chip cepat!) */}
       {!composerOnly ? (
         <div
           data-walkthrough-scroll="true"
           className={`flex-1 min-h-0 overflow-y-auto ${
-            mobileMode ? "px-3.5 pt-3 pb-8 space-y-5" : "px-4 pt-4 pb-8 space-y-6"
+            mobileMode ? "px-3.5 pt-3 pb-12 space-y-5" : "px-4 pt-4 pb-12 space-y-6"
           }`}
         >
           {/* Gerbang Persetujuan #1 (HITL Plan Gate) */}
@@ -878,7 +905,7 @@ export function RightNarrationPanel({
         {!isAuthenticated && !composerOnly && !mobileMode ? (
           <div className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] flex items-center justify-between gap-2">
             <span className="text-[11px] text-[#4B5563]">
-              Mode Juri Lokal · Masuk Google untuk generasi server langsung
+              Belum terhubung ke server · Masuk untuk memakai AI &amp; sinkronisasi penuh
             </span>
             <Link to="/masuk?stay=1" className="text-[11px] font-semibold text-[#2563EB] hover:underline shrink-0">
               Masuk

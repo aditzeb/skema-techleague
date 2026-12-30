@@ -615,7 +615,7 @@ function buildVisualPinSkeletons(
 
   const measuredPin = measureVisualPin(pin);
   const labelText = masked
-    ? "TAP TO REVEAL"
+    ? "KETUK UNTUK BUKA"
     : measuredPin.wrappedNote
       ? `${measuredPin.wrappedLabel}\n${measuredPin.wrappedNote}`
       : measuredPin.wrappedLabel;
@@ -702,16 +702,23 @@ function buildVisualSkeletons(
   const { artworkBox, pinBoxes } = visLayout;
   const skeletons: Record<string, unknown>[] = [];
 
-  // Minimal Swiss architectural title header above the illustration frame
+  // Minimal Swiss architectural title header above the illustration frame (wide enough so never truncated)
+  const visualTitleText = `GAMBAR · ${visual.title.toUpperCase()}`;
+  const visualTitleWidth = Math.max(
+    artworkBox.width,
+    Math.ceil(measureTextWidth(visualTitleText, 12, true) + 56)
+  );
   skeletons.push({
     id: `skema-visual-title-${visual.id}`,
     type: "text",
     x: artworkBox.x,
-    y: artworkBox.y - 26,
-    text: `FIG. — ${visual.title.toUpperCase()}`,
+    y: artworkBox.y - 28,
+    width: visualTitleWidth,
+    text: visualTitleText,
     fontSize: 11.5,
     fontFamily: 3,
     strokeColor: "#4B5563",
+    autoResize: true,
     customData: {
       skemaManaged: true,
       skemaRole: "visual-title",
@@ -857,8 +864,8 @@ function buildSectionPillSkeleton(
   return {
     id: `skema-section-pill-${pill.id}`,
     type: "rectangle",
-    x: Math.round(targetBox.x + 14),
-    y: Math.round(targetBox.y - Math.round(pillH * 0.62)),
+    x: Math.round(targetBox.x + 12),
+    y: Math.round(targetBox.y - pillH - 10),
     width: pillW,
     height: pillH,
     strokeColor: stroke,

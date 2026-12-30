@@ -73,7 +73,7 @@ export function ExportModal({
       await navigator.clipboard.writeText(text);
       flash(`${label} tersalin ke papan klip.`);
     } catch {
-      flash("Akses papan klip tidak tersedia pada peramban ini.");
+      flash("Akses papan klip tidak tersedia di browser ini.");
     }
   };
 

@@ -3,31 +3,31 @@ import { AGENT_TOOL_DEFINITIONS } from "../agent/agentTypes";
 const FOUR_PILLARS = [
   {
     code: "01",
-    badge: "MELAMPAUI TEKS",
-    title: "Melampaui Generasi Teks (Beyond Text)",
-    body: "Agen tidak berhenti pada obrolan paragraf. Satu instruksi diwujudkan menjadi kanvas Excalidraw interaktif, foto berpin presisi, persamaan KaTeX tajam, narasi suara Bahasa Indonesia, video MP4 9:16 & 16:9, serta lembar kerja cetak A4.",
-    proof: "Output: Kanvas Excalidraw · Pin Foto · KaTeX · Audio ID · MP4 · PDF A4",
+    badge: "BEYOND TEXT",
+    title: "Bukan Sekadar Chat Teks",
+    body: "AI langsung menggambar papan interaktif, menaruh pin di foto, menulis rumus matematika, berbicara dalam Bahasa Indonesia, sampai membuat video MP4 dan PDF A4.",
+    proof: "Hasil: Papan Interaktif · Pin Foto · Rumus · Suara ID · MP4 · PDF A4",
   },
   {
     code: "02",
-    badge: "TOOL CALLING NYATA",
-    title: "Eksekusi Aksi Nyata (8 Tool Terverifikasi)",
-    body: "Setiap tindakan agen—merencanakan pelajaran, melukis ilustrasi, memetakan pin foto, menggambar kanvas, menyintesis suara, hingga publikasi QR/Smartboard—tercatat lengkap bersama argumen & durasi (ms) di Panel Inspektor Aktivitas Agen.",
-    proof: "Terpantau langsung lewat pill Aktivitas Agen · N tool",
+    badge: "TOOL CALLING",
+    title: "AI Langsung Bekerja dengan 8 Fitur Nyata",
+    body: "AI menjalankan 8 fitur nyata—dari pasang pin foto sampai buat kode QR kelas. Semua langkah dan waktunya bisa Anda pantau di panel Aktivitas Agen.",
+    proof: "Terlihat jelas di tombol Aktivitas Agen · 8 fitur tercatat",
   },
   {
     code: "03",
-    badge: "DEKOMPOSISI TUGAS",
-    title: "Perencanaan & Dekomposisi Tugas Terstruktur",
-    body: "Instruksi kompleks dipecah lebih dulu menjadi 3–5 sub-tugas berurutan lengkap dengan pemetaan tool yang akan dipanggil sebelum satu garis pun digambar ke papan tulis.",
-    proof: "Alur: Analisis Instruksi → Sub-Tugas → Pemetaan Tool → Eksekusi Bertahap",
+    badge: "PERENCANAAN",
+    title: "Buat Rencana Langkah demi Langkah",
+    body: "Sebelum menggambar satu garis pun, AI memecah permintaan Anda menjadi 3–5 langkah singkat agar penjelasan tersusun rapi.",
+    proof: "Alur: Terima Permintaan → Buat Rencana → Minta Izin → Gambar Bertahap",
   },
   {
     code: "04",
     badge: "HUMAN-IN-THE-LOOP",
-    title: "3 Gerbang Kendali Manusia (HITL)",
-    body: "Manusia selalu menjadi pemegang keputusan akhir: Gerbang #1 Persetujuan Rencana sebelum eksekusi, Gerbang #2 Otorisasi Publikasi sebelum konten terbit ke QR/Kuis/Smartboard, dan Gerbang #3 Interupsi Tengah Proses.",
-    proof: "Status: Disetujui Manusia · Dibatalkan Manusia · Interupsi Seketika",
+    title: "Kendali Penuh Tetap di Tangan Anda",
+    body: "Anda memegang 3 kendali penting: setujui rencana dulu, beri izin sebelum membagikan ke publik, dan hentikan AI kapan saja di tengah jalan.",
+    proof: "Kendali: Izin Rencana · Izin Bagikan · Tombol Hentikan Seketika",
   },
 ] as const;
 
@@ -37,21 +37,20 @@ export function HomeAgentPillars() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2563EB]">
-            ARSITEKTUR AGEN AI &amp; HUMAN-IN-THE-LOOP
+            CARA KERJA AI &amp; KENDALI MANUSIA
           </p>
           <h2
             className="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111827]"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Empat pilar arsitektur agen yang dapat diverifikasi langsung oleh dewan juri.
+            4 Cara Kerja AI di Skema (Bisa Langsung Dicoba)
           </h2>
           <p className="mt-2 text-sm leading-6 text-[#4B5563]">
-            Dirancang khusus untuk menjawab kriteria inti kolaborasi manusia dan agen AI:
-            transparan, terukur, dapat diinterupsi, dan melampaui sekadar respons teks.
+            Semua fitur dirancang sederhana, transparan, dan selalu menunggu persetujuan Anda.
           </p>
         </div>
 
-        {/* Grid 4 Kartu (Desktop 2x2 / 4-col, Mobile Carousel Geser Halus) */}
+        {/* Grid 4 Kartu (Carousel Geser Halus di Mobile) */}
         <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 skema-no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
           {FOUR_PILLARS.map((pillar) => (
             <article
@@ -82,24 +81,29 @@ export function HomeAgentPillars() {
           ))}
         </div>
 
-        {/* Matriks 8 Tool Nyata Agen Skema */}
+        {/* Daftar 8 Fitur AI dengan Nama Awam + Nama Teknis Kecil */}
         <div className="bg-white border border-[#E5E7EB]">
           <div className="px-5 py-3.5 border-b border-[#E5E7EB] bg-[#F8F9FA] flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#111827]">
-              DAFTAR 8 TOOL AGEN TERVERIFIKASI DI INSPEKTOR AKTIVITAS
+              8 FITUR NYATA YANG BISA DIJALANKAN AI (TOOL CALLING)
             </span>
             <span className="font-mono text-[10.5px] text-[#2563EB]">
-              Semua pemanggilan tercatat real-time (durasi ms + status HITL)
+              Semua tercatat langsung lengkap dengan waktunya (ms)
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:gap-px bg-[#E5E7EB]">
             {AGENT_TOOL_DEFINITIONS.map((tool) => (
               <div key={tool.name} className="bg-white p-4 space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <code className="font-mono text-[11.5px] font-semibold text-[#111827]">
-                    {tool.name}
-                  </code>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#111827] leading-snug">
+                      {tool.label}
+                    </p>
+                    <code className="block mt-0.5 font-mono text-[10px] text-[#6B7280] truncate">
+                      {tool.name}
+                    </code>
+                  </div>
                   <span
                     className={`font-mono text-[9.5px] px-1.5 py-0.5 border shrink-0 ${
                       tool.gate === "gerbang_2"
@@ -107,7 +111,7 @@ export function HomeAgentPillars() {
                         : "border-[#2563EB]/35 bg-[#EFF6FF] text-[#2563EB]"
                     }`}
                   >
-                    {tool.gate === "gerbang_2" ? "Gerbang #2" : "Gerbang #1"}
+                    {tool.gate === "gerbang_2" ? "Izin Bagikan" : "Izin Rencana"}
                   </span>
                 </div>
                 <p className="text-[11.5px] leading-5 text-[#4B5563]">{tool.description}</p>

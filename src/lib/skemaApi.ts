@@ -449,7 +449,7 @@ export async function synthesizeSpeechRemote(
   try {
     return (await callable({ ...payload, lang: payload.lang ?? "id-ID" })).data;
   } catch (error) {
-    throw toClientError(error, "Narasi suara sedang dialihkan ke suara peramban lokal.");
+    throw toClientError(error, "Suara dialihkan sementara ke suara bawaan browser.");
   }
 }
 

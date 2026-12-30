@@ -47,10 +47,10 @@ export function decomposePromptToPlan(input: DecomposePlanInput): AgentPlanPropo
   const tasks: AgentPlanSubTask[] = [
     {
       id: "task_plan",
-      title: "Susun struktur materi & alur langkah penjelasan",
+      title: "Susun urutan materi & langkah penjelasan",
       detail:
         input.mode === "deep_plan"
-          ? "Dekomposisi mendalam antar kelompok konsep, relasi sebab-akibat, dan intisari."
+          ? "Memecah materi lengkap menjadi beberapa bagian utama, hubungan sebab-akibat, dan ringkasan."
           : "Susun 3–4 langkah ringkas bertahap dalam Bahasa Indonesia.",
       toolName: "rencanakan_pelajaran",
       enabled: true,
@@ -60,16 +60,16 @@ export function decomposePromptToPlan(input: DecomposePlanInput): AgentPlanPropo
   if (input.hasAttachedPhoto) {
     tasks.push({
       id: "task_pin_photo",
-      title: `Petakan pin penanda pada foto "${input.attachedPhotoTitle || "Unggahan"}"`,
-      detail: "Menambatkan koordinat (x, y) presisi & catatan samping tanpa menggambar ulang foto.",
+      title: `Pasang pin penunjuk di foto "${input.attachedPhotoTitle || "Unggahan"}"`,
+      detail: "Menaruh pin tepat di bagian penting foto beserta catatan singkat tanpa mengubah fotonya.",
       toolName: "petakan_pin_foto",
       enabled: true,
     });
   } else if (wantsVisual) {
     tasks.push({
       id: "task_paint_visual",
-      title: "Lukis ilustrasi edukasi bersih & tambatkan label pin",
-      detail: "Menghasilkan ilustrasi visual terverifikasi dengan pin penanda interaktif.",
+      title: "Buat gambar edukasi bersih & pasang pin label",
+      detail: "Membuat ilustrasi pendukung lengkap dengan pin penunjuk interaktif.",
       toolName: "lukis_visual",
       enabled: true,
     });
@@ -78,12 +78,12 @@ export function decomposePromptToPlan(input: DecomposePlanInput): AgentPlanPropo
   tasks.push({
     id: "task_draw_canvas",
     title: wantsMath
-      ? "Gambar kartu rumus KaTeX, panah alur & lingkaran sorotan"
+      ? "Gambar kartu rumus matematika, panah alur & lingkaran sorotan"
       : input.selectedLabel
-        ? `Cabangkan penjelasan visual dari "${input.selectedLabel}"`
-        : "Gambar simpul, kelompok, panah & kartu intisari di kanvas",
+        ? `Tambahkan cabang penjelasan dari "${input.selectedLabel}"`
+        : "Gambar kotak, panah alur & ringkasan di papan tulis",
     detail:
-      "Menata elemen Excalidraw secara deterministik tanpa tumpang tindih dengan kamera terpandu.",
+      "Menata semua gambar di papan dengan rapi tanpa bertumpuk sambil mengikuti arah kamera.",
     toolName: "gambar_kanvas",
     enabled: true,
   });
@@ -91,8 +91,8 @@ export function decomposePromptToPlan(input: DecomposePlanInput): AgentPlanPropo
   if (input.voiceEnabled) {
     tasks.push({
       id: "task_tts_id",
-      title: "Sintesis narasi suara Bahasa Indonesia tersinkron",
-      detail: "Membacakan setiap tahap & persamaan matematika secara alami seiring kursor bergerak.",
+      title: "Bacakan penjelasan dengan suara Bahasa Indonesia",
+      detail: "Membacakan setiap langkah dan rumus matematika dengan jelas mengikuti gerakan kursor.",
       toolName: "sintesis_suara_id",
       enabled: true,
     });

@@ -263,8 +263,8 @@ export const ID_TRANSLATIONS = {
       system_design: {
         label: "Desain Sistem",
         description: "Arsitektur terdistribusi, alur API, skema basis data, dan skenario kegagalan.",
-        placeholder: "Petakan alur pembayaran QRIS idempoten dengan antrean coba ulang...",
-        samplePrompt: "Gambar arsitektur checkout QRIS idempoten dengan API gateway dan buku besar transaksi",
+        placeholder: "Petakan alur pembayaran QRIS anti-dobel dengan jalur coba ulang...",
+        samplePrompt: "Gambar alur pembayaran QRIS UMKM anti-dobel dengan gerbang API dan catatan transaksi",
       },
       strategy_pitch: {
         label: "Strategi & Ekonomi Digital",
@@ -395,7 +395,7 @@ export const ID_TRANSLATIONS = {
     selfCheckLabel: "Sertakan Cek Pemahaman 3 Soal di Halaman 2",
     selfCheckSub: "Pilihan ganda siap cetak lengkap dengan kunci jawaban ringkas.",
     downloadedPrefix: "Terunduh",
-    exportError: "Tidak dapat membuat PDF A4 pada peramban ini.",
+    exportError: "Tidak dapat membuat PDF A4 di browser ini.",
     close: "Tutup",
     generating: "Menyusun PDF A4...",
     downloadCta: "Unduh PDF A4",
