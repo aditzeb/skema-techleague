@@ -1,36 +1,184 @@
 <div align="center">
-  <img src="./public/skema-logo.svg" alt="Logo Skema" height="44" />
-  <br /><br />
-  <h1>Skema — Edisi Tech League GDGoC IPB</h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/skema-header-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/skema-header-light.svg" />
+    <img src="./docs/assets/skema-header-light.svg" alt="Skema — Edisi Tech League GDGoC IPB" width="540" />
+  </picture>
+
   <p>
-    <strong>Papan Tulis AI yang Menggambar, Menjelaskan, dan Selalu Minta Izin Anda.</strong><br />
-    Cabang <em>Software Development</em> · Tema: <em>Agentic Era: Human-AI Collaboration in the Digital Economy</em>
+    <strong>Ketik topiknya. Biar AI yang gambar dan jelaskan — tetap dengan kendali penuh manusia.</strong>
   </p>
+
   <p>
-    <a href="https://skema-techleague.web.app"><strong>Buka Aplikasi Langsung (skema-techleague.web.app)</strong></a>
+    <a href="https://skema-techleague.web.app"><img src="https://img.shields.io/badge/Live_App-skema--techleague.web.app-2563EB?style=flat-square" alt="Live App" /></a>
+    <img src="https://img.shields.io/badge/Tech_League-GDGoC_IPB-0F172A?style=flat-square" alt="Tech League GDGoC IPB" />
+    <img src="https://img.shields.io/badge/TypeScript-5.9-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/React_19_+_Vite_8-111827?style=flat-square&logo=react&logoColor=61DAFB" alt="React + Vite" />
+    <img src="https://img.shields.io/badge/Excalidraw-Canvas-6965DB?style=flat-square" alt="Excalidraw" />
+    <img src="https://img.shields.io/badge/KaTeX-Math-15803D?style=flat-square" alt="KaTeX" />
+    <img src="https://img.shields.io/badge/Firebase-Hosting-DD2C00?style=flat-square&logo=firebase&logoColor=white" alt="Firebase Hosting" />
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" /></a>
+  </p>
+
+  <p>
+    <a href="https://skema-techleague.web.app"><strong>Coba Aplikasi Live</strong></a>
     &nbsp;·&nbsp;
-    <a href="./docs/PANDUAN_JURI.md">Cara Uji Juri (5 Menit)</a>
+    <a href="#galeri-fitur-utama">Demo &amp; Tangkapan Layar</a>
     &nbsp;·&nbsp;
-    <a href="./docs/ARSITEKTUR.md">Cara Kerja Sistem</a>
+    <a href="#arsitektur-agen-ai--3-gerbang-hitl">Arsitektur &amp; HITL</a>
     &nbsp;·&nbsp;
-    <a href="./docs/DEKLARASI_AI_LIBRARY.md">Daftar Library &amp; AI</a>
+    <a href="#panduan-uji-cepat-untuk-dewan-juri-5-menit">Panduan Juri</a>
+    &nbsp;·&nbsp;
+    <a href="#cara-menjalankan-di-komputer-lokal">Instalasi Lokal</a>
   </p>
 </div>
 
----
-
-## Apa itu Skema?
-
-Guru, pengelola bimbel, mahasiswa, dan kreator edukasi sering menghabiskan berjam-jam membuat slide, merekam video, lalu mengetik soal cetak secara terpisah. Di sisi lain, chatbot AI biasa hanya menjawab lewat teks panjang dan sering jalan sendiri tanpa bisa dikendalikan.
-
-**Skema** adalah papan tulis AI berbahasa Indonesia yang menyelesaikan semua itu dalam satu tempat. Cukup ketik pertanyaan atau unggah foto buku, lalu AI menyusun rencana, **meminta izin Anda dulu**, menggambar papan interaktif bersuara, dan langsung menghasilkan **video MP4 (`16:9` & `9:16`), lembar kerja PDF A4, link QR + Kuis Kelas, serta tampilan Smartboard**.
+<p align="center">
+  <img src="./docs/screenshots/01-beranda-hero.png" alt="Beranda Skema dengan kotak input langsung di Hero dan demo izin AI" width="100%" />
+</p>
 
 ---
 
-## Link Langsung
+## Ringkasan Masalah & Perbandingan Langsung
 
-- **Aplikasi Live:** [https://skema-techleague.web.app](https://skema-techleague.web.app) *(aktif penuh hingga 19 Januari 2027)*
-- **Cara Tercepat Mencoba:** Klik **`Coba Mode Juri (1-Klik) →`** di halaman utama (atau lewat `/masuk`). Anda langsung masuk tanpa isi formulir dengan 3 papan contoh siap pakai dan seluruh fitur server aktif.
+Guru, pengelola bimbel, mahasiswa, dan kreator edukasi di Indonesia masih harus berpindah antar empat alat terpisah untuk membuat materi visual, merekam video penjelasan, menyusun lembar soal cetak, dan mengadakan kuis kelas. Chatbot AI konvensional memang cepat, tetapi hanya menghasilkan dinding teks pasif dan sering berjalan sendiri tanpa memberi kendali di tangan pengajar. **Skema** menyatukan semuanya dalam satu papan tulis AI berbahasa Indonesia yang menyusun rencana lebih dulu, meminta persetujuan manusia di setiap tahap kritis, lalu mengekspor langsung ke video MP4, PDF A4, QR kelas, dan Smartboard.
+
+| Aspek Penilaian | Chatbot AI Biasa | Skema (Tech League Edition) |
+| :--- | :--- | :--- |
+| **Output Utama** | Paragraf teks statis | Kanvas Excalidraw interaktif, foto berpin, rumus KaTeX, audio ID, MP4, & PDF A4 |
+| **Kendali Manusia (HITL)** | Tidak ada gerbang izin | **3 Gerbang HITL:** Izin Rencana (#1), Izin Publikasi (#2), & Interupsi Seketika (#3) |
+| **Tool Calling** | Tertutup / tidak transparan | **8 Tool Nyata** tercatat live lengkap dengan status, persetujuan, & latensi (`ms`) |
+| **Penggunaan di Kelas** | Copy-paste manual ke slide | **Link QR Tanpa Login** (`/r/:id`), Kuis Kelas Live, serta **Smartboard + Remote HP** |
+| **Hasil Siap Cetak & Upload** | Harus dibuat ulang manual | **Video MP4 (`16:9` & `9:16`)** dan **PDF A4 Mode Kuis Kosong + Kunci Jawaban** 1-klik |
+
+---
+
+## Galeri Fitur Utama
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/01-beranda-hero.png" alt="Beranda Hero Langsung Ketik" width="100%" />
+      <p align="center"><strong>1. Hero Langsung Ketik &amp; Demo Izin AI</strong><br /><sub>Ketik topik langsung di beranda, otomatis masuk ke papan baru di Gerbang HITL #1.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/02-ruang-kerja-hitl.png" alt="Gerbang Persetujuan Rencana HITL #1" width="100%" />
+      <p align="center"><strong>2. Gerbang Izin Rencana (HITL #1)</strong><br /><sub>AI memecah tugas jadi langkah centang dan berhenti sebelum menggambar satu garis pun.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/03-kanvas-foto-dan-katex.png" alt="Kanvas KaTeX & Inspektor Tool Calling" width="100%" />
+      <p align="center"><strong>3. Kanvas Visual, KaTeX &amp; Inspektor Tool</strong><br /><sub>Rumus tajam dengan sorotan presisi plus log real-time 8 fitur AI dan durasinya (ms).</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="./docs/screenshots/04-replay-qr-dan-ekspor.png" alt="Ekspor PDF A4 Kuis Kosong & QR" width="100%" />
+      <p align="center"><strong>4. Ekspor PDF A4 Kuis Kosong &amp; MP4</strong><br /><sub>Lembar kerja siap cetak lengkap dengan kolom identitas, kode QR, dan Kunci Jawaban.</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Arsitektur Agen AI & 3 Gerbang HITL
+
+```mermaid
+flowchart TD
+    U["Input Pengguna<br/>(Teks / Foto Buku / Suara)"] --> P["Rencana AI<br/>(3–5 sub-tugas terstruktur)"]
+    P --> G1{"IZIN #1 · HITL<br/>Setujui Rencana?"}
+    G1 -- "Ubah / Batal" --> U
+    G1 -- "Setujui & Jalankan" --> E["Eksekusi Tool Nyata<br/>(Kanvas · Visual · Pin · Suara ID)"]
+    E -. "Hentikan / Esc / Pena" .-> G3["IZIN #3 · HITL<br/>Interupsi Seketika"]
+    G3 --> U
+    E --> L["Ekspor Lokal<br/>(Video MP4 · PDF A4 · PNG/SVG)"]
+    E --> G2{"IZIN #2 · HITL<br/>Otorisasi Publikasi?"}
+    G2 -- "Batal" --> E
+    G2 -- "Konfirmasi" --> PUB["Publikasi Eksternal<br/>(Link QR · Kuis Live · Smartboard)"]
+```
+
+### Spesifikasi 8 Tool Nyata (`Tool Calling`)
+
+| No | Nama Fitur | Kode Tool | Gerbang Izin | Input → Output |
+| :---: | :--- | :--- | :---: | :--- |
+| 1 | **Buat Rencana Belajar** | `rencanakan_pelajaran` | Izin #1 | Topik / foto → 3–5 sub-tugas centang di Kartu Rencana |
+| 2 | **Lukis Gambar Edukasi** | `lukis_visual` | Izin #1 | Prompt visual → Ilustrasi bersih tanpa teks bawaan di kanvas |
+| 3 | **Pasang Pin di Foto** | `petakan_pin_foto` | Izin #1 | Foto unggahan → Koordinat pin + kartu keterangan terhubung |
+| 4 | **Gambar di Papan Tulis** | `gambar_kanvas` | Izin #1 | Stream NDJSON → Elemen Excalidraw, rumus KaTeX & sorotan |
+| 5 | **Bacakan Suara Indonesia** | `sintesis_suara_id` | Izin #1 | Teks + rumus → Audio `id-ID` sinkron gerak kursor & kamera |
+| 6 | **Bagikan Link & QR** | `publikasi_tautan_qr` | Izin #2 | Snapshot papan → URL baca-saja `/r/:shareId` + QR vektor |
+| 7 | **Mulai Kuis Kelas** | `mulai_kuis_kelas` | Izin #2 | Soal papan → Sesi kuis live tanpa login & rekap skor guru |
+| 8 | **Tampilkan di Smartboard** | `kirim_ke_smartboard` | Izin #2 | Kode 6 huruf → Papan proyektor (`/screen`) + kontrol `/remote` |
+
+---
+
+## Sorotan Rekayasa Teknis (*Engineering Highlights*)
+
+1. **Orkestrator Agen & Jejak Tool (*Trace*) (`src/features/agent/`):**
+   Setiap permintaan melewati state machine HITL (`awaiting_plan_approval → executing → awaiting_external_auth / interrupted / completed`). Seluruh panggilan tool dicatat secara real-time di Panel Inspektor lengkap dengan status (`Menunggu Persetujuan`, `Berjalan`, `Selesai`, `Dibatalkan Manusia`), lencana `Disetujui Pengguna`, dan durasi eksekusi (`ms`).
+2. **Normalisasi Matematika-ke-Suara Indonesia & `latexSanitizer` (`src/lib/math/`):**
+   Token LaTeX rusak dari streaming diperbaiki otomatis (`\times`, `\frac`, `\cdots`, `\underbrace`) sebelum dirender KaTeX, sementara `mathToSpokenText` mengonversi rumus menjadi frasa lisan Bahasa Indonesia (*"satu per dua dikali m dikali v kuadrat"*) agar TTS tidak memotong atau melompati simbol.
+3. **Kompositor Video MP4 2-Pass di Browser (`src/features/compositor/`):**
+   Merender video `16:9` dan `9:16` langsung di browser memakai WebCodecs + `mp4-muxer` dalam 2 pass (bentuk latar lalu teks terikat `containerId`) sehingga tidak pernah muncul kotak kosong tanpa teks, dengan kamera zoom presisi per pin pada format vertikal `9:16`.
+4. **Generator PDF A4 Client-Side + Mode Kuis Kosong (`src/features/pdf/`):**
+   Mengonversi papan langsung di browser menjadi PDF ISO A4 hemat tinta (bebas beban server) dalam pilihan **Ringkasan Belajar** atau **Mode Kuis Isian Kosong** lengkap dengan kolom Nama/Kelas/Tanggal, kode QR vektor, dan **Kunci Jawaban Halaman 2**.
+5. **Isolasi Hosting `techleague` + Reuse Backend `getskema` (`firebase.json`):**
+   Repositori ini hanya men-deploy target `hosting:techleague` (`skema-techleague.web.app`) tanpa folder `functions/` dan tanpa menyentuh database produksi. Endpoint gambar replay (`/api/replay-asset/**`) diteruskan same-origin lewat `hosting.rewrites` agar aset terbuka 100% di jendela Incognito tanpa login.
+
+---
+
+## Struktur Folder & Kontrak Endpoint
+
+```text
+skema-techleague/
+├── public/
+│   ├── demos/                # Foto sampel (daun hijau & anatomi)
+│   ├── logos/                # Logo resmi Universitas Kristen Indonesia Tomohon
+│   └── team/                 # Foto profil resmi tim peserta
+├── src/
+│   ├── data/                 # Data tim (team.ts) & 3 papan contoh siap uji
+│   ├── features/
+│   │   ├── agent/            # Orkestrator AI, state machine HITL & Inspektor Tool
+│   │   ├── canvas/           # Adapter Excalidraw, kursor hidup, kamera & upload foto
+│   │   ├── compositor/       # Render video MP4 2-pass (16:9 & 9:16) di browser
+│   │   ├── home/             # Beranda khusus Tech League dengan Hero langsung ketik
+│   │   ├── pdf/              # Generator PDF A4 (Ringkasan & Mode Kuis Kosong)
+│   │   ├── replay/           # Modal QR & halaman putar ulang tanpa login (/r/:id)
+│   │   └── smartboard/       # Layar proyektor (/screen) & remote HP (/remote)
+│   ├── lib/                  # Firebase SDK, klien skemaApi, KaTeX sanitizer & TTS
+│   └── pages/                # Rute aplikasi (/, /masuk, /app, /r/:id, /screen, /remote)
+├── docs/
+│   ├── assets/               # Logo SVG adaptif Dark/Light Mode GitHub
+│   ├── screenshots/          # 4 tangkapan layar asli resolusi 1440×900
+│   ├── ARSITEKTUR.md         # Sequence diagram, keamanan & penanganan galat
+│   ├── PANDUAN_JURI.md       # Checklist pengujian 5 menit per rubrik lomba
+│   └── DEKLARASI_AI_LIBRARY.md
+├── firebase.json             # Konfigurasi hosting-only (target: techleague)
+└── .env.example              # Templat variabel lingkungan bersih (tanpa secret)
+```
+
+### Endpoint & Layanan Terhubung (`getskema` · `asia-southeast1`)
+
+| Jalur / Fungsi | Mekanisme | Kegunaan |
+| :--- | :--- | :--- |
+| `/api/geo` → `geo` | Hosting Rewrite (same-origin) | Deteksi wilayah & preferensi regional |
+| `/api/replay-asset/**` → `replayAsset` | Hosting Rewrite (same-origin) | Hidrasi aset gambar papan publik `/r/:shareId` bebas CORS |
+| `/api/org-logo/**` → `orgLogo` | Hosting Rewrite (same-origin) | Penyajian aset logo organisasi |
+| `streamBoardTurn` | Cloud Function Callable | Streaming langkah kanvas NDJSON & penjelasan Bahasa Indonesia |
+| `generateBoardVisual` | Cloud Function Callable | Generasi ilustrasi bersih & pemetaan pin visual |
+| `synthesizeSpeech`, `transcribeVoicePrompt` | Cloud Function Callable | Suara TTS Bahasa Indonesia & transkrip mikrofon |
+| `publishBoardReplay`, `manageQuizSession` | Cloud Function Callable | Publikasi link QR `/r/:shareId` & sesi Kuis Kelas Live |
+| `createDisplaySession`, `claimDisplaySession`, `sendDisplayCommand` | Cloud Function Callable | Pairing kode 6 huruf Smartboard (`/screen`) & Remote HP (`/remote`) |
+
+---
+
+## Panduan Uji Cepat untuk Dewan Juri (5 Menit)
+
+1. **Ketik Langsung di Beranda (`/`):** Buka [skema-techleague.web.app](https://skema-techleague.web.app), ketik pertanyaan atau klik chip **`Rumus energi kinetik`** lalu tekan **`Jelaskan →`**. Aplikasi otomatis mengaktifkan Mode Juri, membuka papan baru, dan berhenti di **Gerbang Izin #1**.
+2. **Uji HITL #1, Tool Calling & KaTeX:** Coba rumus `E = 1/2 x m x v^2` (contoh benda 2 kg bergerak 3 m/s), klik **`Setujui & Jalankan`**, lalu buka tombol **`Aktivitas Agen`** untuk melihat log fitur AI, status `Disetujui Pengguna`, dan durasi (`ms`). Tekan **`Hentikan`** kapan saja untuk menguji **HITL #3**.
+3. **Cek 3 Papan Contoh & Ekspor:** Di bilah kiri tersedia **Anatomi Daun (Foto Berpin)**, **Turunan & Perkalian KaTeX**, dan **Alur Pembayaran QRIS UMKM**. Klik **`Ekspor → Video MP4`** (`9:16` / `16:9`) dan **`Ekspor → Lembar Kerja Cetak A4 (PDF)`** (**Mode Kuis Isian Kosong** + Kunci Jawaban Halaman 2).
+4. **Uji HITL #2, Link QR Incognito & Smartboard:** Klik **`Bagikan QR`** → konfirmasi di **Modal Izin Publikasi (#2)** → buka tautan `/r/:shareId` di jendela **Incognito tanpa login** untuk memastikan foto, pin, `Uji Ingatan`, dan Kuis Kelas berjalan utuh. Uji juga [skema-techleague.web.app/screen](https://skema-techleague.web.app/screen).
+
+Checklist penilaian lengkap tersedia di [`docs/PANDUAN_JURI.md`](./docs/PANDUAN_JURI.md).
 
 ---
 
@@ -38,105 +186,54 @@ Guru, pengelola bimbel, mahasiswa, dan kreator edukasi sering menghabiskan berja
 
 <table>
   <tr>
-    <td width="88" align="center" valign="middle">
-      <img src="./public/logos/ukit-official.png" alt="Logo Resmi Universitas Kristen Indonesia Tomohon" width="64" />
+    <td width="84" align="center" valign="middle">
+      <img src="./public/logos/ukit-official.png" alt="Logo Resmi Universitas Kristen Indonesia Tomohon" width="60" />
     </td>
     <td valign="middle">
-      <strong>Kampus:</strong> Universitas Kristen Indonesia Tomohon (UKIT)<br />
-      <strong>Cabang Lomba:</strong> Software Development — Tech League GDGoC IPB<br />
-      <strong>Ketua Tim:</strong> Art Rotinsulu (Software Engineer)
+      <strong>Universitas Kristen Indonesia Tomohon (UKIT)</strong><br />
+      Cabang <em>Software Development</em> · Tech League GDGoC IPB<br />
+      Live App: <a href="https://skema-techleague.web.app">skema-techleague.web.app</a>
     </td>
   </tr>
 </table>
 
-| No | Nama | Peran | Kampus |
-| :---: | :--- | :--- | :--- |
-| 1 | **Art Rotinsulu** | Ketua Tim & Software Engineer | Universitas Kristen Indonesia Tomohon |
-| — | *Anggota berikutnya* | *Bisa langsung ditambahkan di [`src/data/team.ts`](./src/data/team.ts)* | Universitas Kristen Indonesia Tomohon |
+| Nama | Peran | Institusi | GitHub |
+| :--- | :--- | :--- | :--- |
+| **Art Rotinsulu** | Ketua Tim & Software Engineer | Universitas Kristen Indonesia Tomohon | [@aditzeb](https://github.com/aditzeb) |
 
-> **Ingin menambah anggota tim?** Tambahkan 1 data baru di [`src/data/team.ts`](./src/data/team.ts) dan taruh fotonya di `public/team/`. Panduan singkatnya ada di [`CONTRIBUTING.md`](./CONTRIBUTING.md).
-
----
-
-## Kenapa Skema Sesuai Tema Lomba (AI + Kendali Manusia)
-
-```mermaid
-flowchart LR
-    A["Anda Ketik Pertanyaan / Unggah Foto"] --> B["AI Buat Rencana 3–5 Langkah"]
-    B --> C{"IZIN #1\nSetujui Rencana?"}
-    C -- "Ubah / Batal" --> A
-    C -- "Setujui & Jalankan" --> D["AI Jalankan Fitur Nyata\n(Gambar, Pin Foto, Suara ID)"]
-    D -. "Tombol Hentikan / Esc / Pena" .-> E["IZIN #3\nBerhenti Seketika"]
-    E --> A
-    D --> F["Ekspor Langsung\n(Video MP4 · PDF A4 · PNG/SVG)"]
-    D --> G{"IZIN #2\nBoleh Dibagikan?"}
-    G -- "Batal" --> D
-    G -- "Konfirmasi" --> H["Link QR · Kuis Kelas · Smartboard"]
-```
-
-Skema memenuhi 4 kriteria utama lomba dengan cara yang bisa langsung diuji:
-
-1. **Bukan Sekadar Chat Teks (`BEYOND TEXT`):** AI menggambar diagram interaktif di Excalidraw, menaruh pin di foto, menulis rumus KaTeX rapi, berbicara Bahasa Indonesia, serta membuat video MP4 dan lembar kerja PDF A4.
-2. **AI Langsung Bekerja dengan 8 Fitur Nyata (`TOOL CALLING`):** Semua langkah AI dan waktunya (`ms`) tercatat langsung di tombol **`Aktivitas Agen`**.
-3. **Buat Rencana Langkah demi Langkah (`PERENCANAAN`):** Sebelum menggambar satu garis pun, AI memecah permintaan Anda jadi 3–5 langkah agar mudah diperiksa.
-4. **Kendali Penuh Tetap di Tangan Anda (`HUMAN-IN-THE-LOOP`):** AI selalu berhenti di 3 momen penting: **Izin Rencana (#1)** sebelum menggambar, **Izin Bagikan (#2)** sebelum membuat link publik/Smartboard, dan **Tombol Hentikan (#3)** kapan saja di tengah proses.
-
-### 8 Fitur Nyata yang Dijalankan AI
-
-| No | Nama Fitur | Kode Teknis | Kendali Izin | Fungsinya |
-| :---: | :--- | :--- | :---: | :--- |
-| 1 | **Buat Rencana Belajar** | `rencanakan_pelajaran` | Izin #1 | Memecah permintaan Anda jadi 3–5 langkah jelas |
-| 2 | **Lukis Gambar Edukasi** | `lukis_visual` | Izin #1 | Membuat gambar ilustrasi bersih untuk membantu penjelasan |
-| 3 | **Pasang Pin di Foto** | `petakan_pin_foto` | Izin #1 | Menaruh pin penunjuk tepat di bagian penting pada foto |
-| 4 | **Gambar di Papan Tulis** | `gambar_kanvas` | Izin #1 | Menggambar kotak, panah, rumus matematika, dan sorotan |
-| 5 | **Bacakan Suara Indonesia** | `sintesis_suara_id` | Izin #1 | Membacakan penjelasan & rumus dengan suara Bahasa Indonesia |
-| 6 | **Bagikan Link & QR** | `publikasi_tautan_qr` | Izin #2 | Membuat link baca-saja & QR agar siswa bisa belajar tanpa login |
-| 7 | **Mulai Kuis Kelas** | `mulai_kuis_kelas` | Izin #2 | Membuka kuis langsung dari HP siswa tanpa daftar |
-| 8 | **Tampilkan di Smartboard** | `kirim_ke_smartboard` | Izin #2 | Mengirim papan ke layar kelas (`/screen`) dengan remote HP |
-
----
-
-## Cara Uji Cepat untuk Juri (5 Menit)
-
-1. **Coba Demo di Beranda (`/`):** Buka [skema-techleague.web.app](https://skema-techleague.web.app), klik **`Setujui & Jalankan`** di demo foto daun, lalu gulir ke bawah untuk melihat 4 hasil siap pakai dan kartu **Tim Pengembang**.
-2. **Masuk 1-Klik (`/masuk` → `/app`):** Klik **`Coba Mode Juri (1-Klik) →`**. Di bilah kiri langsung ada 3 papan siap coba: **Anatomi Daun**, **Turunan & Perkalian KaTeX**, dan **Alur Pembayaran QRIS UMKM**.
-3. **Uji 3 Kali Izin Manusia & Log Fitur AI:** Ketik pertanyaan baru (misal: *"Jelaskan rumus energi kinetik $E_k = \frac{1}{2} \times m \times v^2$ dengan contoh 2 kg bergerak 3 m/s"*). Pastikan AI berhenti di **Izin #1**, klik **`Setujui & Jalankan`**, lalu buka tombol **`Aktivitas Agen`** untuk melihat log & durasinya (`ms`). Coba juga tombol **`Hentikan`** (**Izin #3**).
-4. **Uji 4 Hasil Siap Pakai:** Klik **`Ekspor → Video MP4`** (`9:16` / `16:9`), **`Ekspor → Lembar Kerja A4`** (Mode Kuis Kosong + Kunci Jawaban), **`Bagikan QR`** (**Izin #2** — buka link-nya di Incognito tanpa login), dan **`Smartboard (/screen)`**.
-
-Checklist lebih lengkap tersedia di [`docs/PANDUAN_JURI.md`](./docs/PANDUAN_JURI.md).
+<sub>Untuk menambahkan anggota tim berikutnya di `src/data/team.ts` dan `public/team/`, ikuti panduan ringkas di [`CONTRIBUTING.md`](./CONTRIBUTING.md).</sub>
 
 ---
 
 ## Cara Menjalankan di Komputer Lokal
 
-Pastikan **Node.js `>= 20`** dan **pnpm `>= 9`** sudah terpasang.
+Prasyarat: **Node.js `>= 20`** dan **pnpm `>= 9`**.
 
 ```bash
-# 1. Unduh proyek
+# 1. Clone repositori
 git clone https://github.com/aditzeb/skema-techleague.git
 cd skema-techleague
 
-# 2. Pasang paket
+# 2. Pasang dependensi
 pnpm install
 
-# 3. Salin pengaturan lingkungan
+# 3. Salin templat variabel lingkungan (file .env.local diabaikan oleh Git)
 cp .env.example .env.local
-# Isi VITE_FIREBASE_* di .env.local (file .env.local tidak ikut ter-upload ke GitHub)
 
-# 4. Jalankan di komputer lokal
+# 4. Jalankan server pengembangan lokal
 pnpm dev
 
-# 5. Cek error & build siap tayang
-pnpm run typecheck
+# 5. Verifikasi TypeScript & build produksi
+npx tsc --noEmit
 pnpm run build
 ```
 
 ---
 
-## Dokumen Lainnya
+## Dokumentasi Lengkap
 
-- [`docs/PANDUAN_JURI.md`](./docs/PANDUAN_JURI.md) — Checklist pengujian 5 menit untuk juri.
-- [`docs/ARSITEKTUR.md`](./docs/ARSITEKTUR.md) — Penjelasan singkat alur sistem, 3 izin HITL, dan pemakaian ulang server `getskema`.
-- [`docs/DEKLARASI_AI_LIBRARY.md`](./docs/DEKLARASI_AI_LIBRARY.md) — Daftar pustaka open-source dan peran AI di aplikasi ini.
-- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Cara cepat menambah anggota tim dan foto profil.
+- [`docs/ARSITEKTUR.md`](./docs/ARSITEKTUR.md) — Sequence diagram lengkap, keamanan repositori publik, dan strategi penanganan galat.
+- [`docs/PANDUAN_JURI.md`](./docs/PANDUAN_JURI.md) — Checklist uji 5 menit per rubrik penjurian.
+- [`docs/DEKLARASI_AI_LIBRARY.md`](./docs/DEKLARASI_AI_LIBRARY.md) — Daftar pustaka open-source & deklarasi transparan penggunaan AI.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Panduan kontribusi & penambahan profil anggota tim.
 - [`LICENSE`](./LICENSE) — Lisensi MIT © 2026 Art Rotinsulu · Universitas Kristen Indonesia Tomohon.

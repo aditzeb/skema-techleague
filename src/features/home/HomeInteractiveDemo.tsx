@@ -139,18 +139,17 @@ export function HomeInteractiveDemo() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#2563EB]">
-              COBA DEMO · MINTA IZIN SEBELUM MENGGAMBAR (HITL)
+              DEMO IZIN AI · HITL #1
             </p>
             <h2
               className="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111827]"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Lihat bagaimana AI minta izin dulu sebelum menandai foto.
+              Minta izin dulu. Baru AI menggambar.
             </h2>
             <p className="mt-2 text-sm leading-6 text-[#4B5563]">
-              Pilih langkah yang Anda izinkan di sebelah kiri, lalu klik{" "}
-              <strong className="font-semibold text-[#111827]">Setujui &amp; Jalankan</strong>.
-              Kursor Skema akan langsung memasang pin satu per satu di atas foto daun.
+              Pilih langkah yang Anda izinkan di kiri, klik Jalankan, lalu lihat Skema menandai foto
+              satu per satu.
             </p>
           </div>
 

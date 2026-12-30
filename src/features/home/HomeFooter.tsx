@@ -43,7 +43,7 @@ export function HomeFooter() {
 
         <div className="pt-5 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B7280]">
           <p>
-            Skema — Karya Cabang Software Development · Tech League GDGoC IPB · Universitas Kristen Indonesia Tomohon
+            Skema · Cabang Software Development · Tech League GDGoC IPB · Universitas Kristen Indonesia Tomohon
           </p>
           <p className="font-mono text-[11px] text-[#6B7280]">
             skema-techleague.web.app

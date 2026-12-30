@@ -75,6 +75,10 @@ import {
 import { resolveReplayBeats } from "../features/replay/replayScene";
 import { LaserOverlayCanvas } from "../features/smartboard/LaserOverlayCanvas";
 import {
+  clearHeroPendingPrompt,
+  readHeroPendingPrompt,
+} from "../lib/pendingPrompt";
+import {
   SmartboardTouchDock,
   type SmartboardTool,
 } from "../features/smartboard/SmartboardTouchDock";
@@ -1152,6 +1156,36 @@ export function BoardWorkspacePage() {
       voiceEnabled,
     ]
   );
+
+  const consumedHeroPendingRef = useRef<string | null>(null);
+  const handleSubmitPromptRef = useRef(handleSubmitPrompt);
+  handleSubmitPromptRef.current = handleSubmitPrompt;
+
+  // Tangani pertanyaan langsung yang dikirim dari kotak input Hero beranda (`skema_pending_prompt`)
+  useEffect(() => {
+    const pending = readHeroPendingPrompt();
+    if (!pending) return;
+    if (consumedHeroPendingRef.current === pending.createdAt) return;
+    consumedHeroPendingRef.current = pending.createdAt;
+    clearHeroPendingPrompt();
+
+    const fresh = createNewBoardRecord({
+      ownerId: getSkemaServices()?.auth.currentUser?.uid ?? "judge_demo_local",
+      title: "Papan Baru",
+      mode: "fast_draw",
+      templateId: "teaching_classroom",
+      isDraft: true,
+    });
+    activeBoardRef.current = fresh;
+    activeGraphRef.current = fresh.graph;
+    setDraftBoard(fresh);
+    setActiveBoardId(fresh.id);
+    setAgentTraces([]);
+    setPendingAuthProposal(null);
+    setRightPanelOpen(true);
+
+    handleSubmitPromptRef.current(pending.prompt, { inputSource: "text" });
+  }, []);
 
   // Eksekusi Nyata SETELAH Manusia Menekan "Setujui & Jalankan" di Gerbang #1
   const executeApprovedPlan = useCallback(

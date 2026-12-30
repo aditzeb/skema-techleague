@@ -11,7 +11,7 @@ function TeamPhotoFrame({ member }: { readonly member: TeamMember }) {
       {showRealPhoto && member.photoUrl ? (
         <img
           src={member.photoUrl}
-          alt={`Foto ${member.name} — ${member.university}`}
+          alt={`Foto ${member.name}, ${member.university}`}
           onError={() => setImgFailed(true)}
           className="w-full h-full object-cover object-top"
         />
