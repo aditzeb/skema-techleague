@@ -439,7 +439,30 @@ export function BoardWorkspacePage() {
         ...exampleRecords,
         ...loaded.filter((b) => !exampleIdSet.has(b.id)),
       ];
-      setBoards(merged);
+      setBoards((prev) => {
+        const loadedIdSet = new Set(loaded.map((b) => b.id));
+        const activeRefBoard = activeBoardRef.current;
+        const preservedInMemory = prev.filter(
+          (b) =>
+            !exampleIdSet.has(b.id) &&
+            !loadedIdSet.has(b.id) &&
+            (b.id === activeRefBoard?.id || !isBoardEmpty(b))
+        );
+        if (
+          activeRefBoard &&
+          !activeRefBoard.isDraft &&
+          !exampleIdSet.has(activeRefBoard.id) &&
+          !loadedIdSet.has(activeRefBoard.id) &&
+          !preservedInMemory.some((b) => b.id === activeRefBoard.id)
+        ) {
+          preservedInMemory.unshift(activeRefBoard);
+        }
+        return [
+          ...exampleRecords,
+          ...preservedInMemory,
+          ...loaded.filter((b) => !exampleIdSet.has(b.id)),
+        ];
+      });
 
       if (routeBoardId) {
         const found = merged.find((b) => b.id === routeBoardId);
@@ -732,7 +755,11 @@ export function BoardWorkspacePage() {
         setDraftBoard(null);
         setBoards((prev) => [nextBoard, ...prev.filter((b) => b.id !== nextBoard.id)]);
       } else {
-        setBoards((prev) => prev.map((b) => (b.id === nextBoard.id ? nextBoard : b)));
+        setBoards((prev) =>
+          prev.some((b) => b.id === nextBoard.id)
+            ? prev.map((b) => (b.id === nextBoard.id ? nextBoard : b))
+            : [nextBoard, ...prev]
+        );
       }
       persistenceRef.current?.markDirty(nextBoard);
       if (commitNow) {
