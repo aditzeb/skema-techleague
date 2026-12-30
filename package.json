@@ -1,0 +1,39 @@
+{
+  "name": "skema-techleague",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Skema Edisi Tech League GDGoC IPB — Agen AI Papan Tulis Visual dengan Kendali Penuh di Tangan Manusia (HITL)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "deploy:techleague": "pnpm run build && firebase deploy --only hosting:techleague --project getskema"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@types/qrcode": "^1.5.6",
+    "elkjs": "^0.12.2",
+    "firebase": "^13.5.1",
+    "framer-motion": "^15.0.3",
+    "katex": "^0.19.1",
+    "pako": "^3.0.3",
+    "pdf-lib": "^1.17.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/katex": "^0.16.8",
+    "@types/pako": "^2.0.4",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,26 @@
+# Dependensi & Build
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Lingkungan & Rahasia (WAJIB DIBLOKIR kecuali .env.example)
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Firebase CLI & Log Lokal
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# Sistem Operasi & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

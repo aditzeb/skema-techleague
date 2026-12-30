@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "getskema"
+  },
+  "targets": {
+    "getskema": {
+      "hosting": {
+        "techleague": [
+          "skema-techleague"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

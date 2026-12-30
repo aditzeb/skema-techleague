@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #FFFFFF;
+  --color-paper: #FAF9F6;
+  --color-panel: #F8F9FA;
+  --color-border: #E5E7EB;
+  --color-border-strong: #D1D5DB;
+  --color-ink: #111827;
+  --color-ink-secondary: #4B5563;
+  --color-ink-muted: #6B7280;
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-vermilion: #DC2626;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: clip;
+}
+
+.skema-paper-grid {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.skema-drafting-hero {
+  position: relative;
+  background: linear-gradient(180deg, #FAF9F6 0%, #FDFDFB 60%, #FFFFFF 100%);
+  isolation: isolate;
+}
+
+.skema-drafting-grid-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(17, 24, 39, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 42%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0.14) 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 42%, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0.14) 100%);
+}
+
+.skema-panel-grid {
+  background-color: #FAF9F6;
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Harmonized Swiss minimalist styling for Excalidraw */
+.skema-canvas-host .excalidraw {
+  --color-primary: #2563EB;
+  --color-primary-darker: #1D4ED8;
+  --color-primary-darkest: #1E40AF;
+  --color-primary-light: #EFF6FF;
+  --color-surface-high: #F3F4F6;
+  --color-surface-low: #F8F9FA;
+  --color-surface-primary-container: #EFF6FF;
+  --color-on-primary-container: #2563EB;
+  --icon-fill-color: #111827;
+  --island-bg-color: #FFFFFF;
+  --default-border-color: #E5E7EB;
+  --border-radius-lg: 10px;
+  --border-radius-md: 7px;
+  --shadow-island: 0 2px 10px rgba(17, 24, 39, 0.06), 0 0 0 1px #E5E7EB;
+  width: 100%;
+  height: 100%;
+}
+
+.skema-canvas-host .excalidraw .HintViewer,
+.skema-canvas-host .excalidraw .layer-ui__wrapper__top-right,
+.skema-canvas-host .excalidraw .layer-ui__wrapper__footer,
+.skema-canvas-host .excalidraw .App-menu_top__left,
+.skema-canvas-host .excalidraw .welcome-screen-center,
+.skema-canvas-host .excalidraw .welcome-screen-decor,
+.skema-dock-active .excalidraw .App-toolbar-content,
+.skema-dock-active .excalidraw .Island.App-toolbar,
+.skema-dock-active .excalidraw .mobile-misc-tools-container,
+.skema-dock-active .excalidraw .App-menu_bottom,
+.skema-dock-active .excalidraw .App-toolbar-container,
+.skema-dock-active .excalidraw .sidebar-trigger,
+.skema-dock-active .excalidraw .Island.App-menu__left {
+  display: none !important;
+}
+
+@keyframes skema-wave-bar {
+  0%, 100% {
+    transform: scaleY(0.42);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.skema-speaking-bar {
+  transform-origin: center bottom;
+  animation: skema-wave-bar 0.85s ease-in-out infinite;
+}
+
+.skema-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.skema-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.skema-workspace-shell {
+  height: 100vh;
+  height: 100dvh;
+  overscroll-behavior: none;
+}
+
+@media (max-width: 767px) {
+  .skema-live-cursor-badge {
+    transform: scale(0.88);
+    transform-origin: top left;
+  }
+}
+
+@keyframes skema-hairline-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.skema-streaming-sweep {
+  width: 38%;
+  animation: skema-hairline-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .skema-streaming-sweep {
+    width: 100%;
+    animation: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
