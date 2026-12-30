@@ -85,7 +85,7 @@ export function ModeStarterOverlay({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-[#111827]">{preset.label}</span>
                     <span className="font-mono text-[10px] text-[#6B7280] shrink-0">
-                      {preset.recommendedMode === "deep_plan" ? "Deep Plan" : "Fast Draw"}
+                      {preset.recommendedMode === "deep_plan" ? "Rencana Mendalam" : "Sketsa Cepat"}
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-[#4B5563] line-clamp-2">{preset.prompt}</p>

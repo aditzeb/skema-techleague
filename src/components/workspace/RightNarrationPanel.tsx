@@ -84,6 +84,11 @@ interface RightNarrationPanelProps {
   readonly onEditPlanPrompt: () => void;
   readonly onCancelPlan: () => void;
   readonly onClearAgentTraces: () => void;
+  readonly pendingAuthPrompt?: string | null;
+  readonly authRetryBusy?: boolean;
+  readonly onQuickJudgeSignIn?: () => void;
+  readonly onQuickGoogleSignIn?: () => void;
+  readonly onDismissPendingAuth?: () => void;
   // Callback ruang kerja
   readonly onPromptChange: (value: string) => void;
   readonly onTogglePaintVisual: () => void;
@@ -408,6 +413,11 @@ export function RightNarrationPanel({
   onEditPlanPrompt,
   onCancelPlan,
   onClearAgentTraces,
+  pendingAuthPrompt,
+  authRetryBusy = false,
+  onQuickJudgeSignIn,
+  onQuickGoogleSignIn,
+  onDismissPendingAuth,
   onPromptChange,
   onTogglePaintVisual,
   onToggleVoice,
@@ -737,6 +747,65 @@ export function RightNarrationPanel({
             />
           ) : null}
 
+          {/* Kartu Fallback Aman jika Sesi Server Belum Aktif (TIDAK PERNAH memalsukan jawaban!) */}
+          {pendingAuthPrompt ? (
+            <section
+              aria-label="Aktivasi sesi server"
+              data-server-auth-prompt-card="true"
+              className="border border-[#2563EB] bg-[#FAF9F6] p-3.5 space-y-3"
+            >
+              <div className="space-y-1">
+                <p className="font-mono text-[10px] uppercase tracking-[0.12em] font-semibold text-[#2563EB]">
+                  HUBUNGKAN SESI SERVER
+                </p>
+                <p className="text-xs leading-5 text-[#111827] font-medium">
+                  Sesi server belum aktif. Klik Masuk Mode Juri atau Masuk dengan Google untuk
+                  menjalankan pertanyaan Anda.
+                </p>
+              </div>
+              <div className="bg-white border border-[#E5E7EB] px-2.5 py-2">
+                <p className="font-mono text-[9.5px] uppercase tracking-wider text-[#6B7280]">
+                  PERTANYAAN ANDA TERSIMPAN
+                </p>
+                <p className="mt-0.5 text-xs text-[#111827] leading-5 line-clamp-3">
+                  &ldquo;{pendingAuthPrompt}&rdquo;
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {onQuickJudgeSignIn ? (
+                  <button
+                    type="button"
+                    disabled={authRetryBusy}
+                    onClick={onQuickJudgeSignIn}
+                    className="flex-1 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold py-2 px-3 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                  >
+                    {authRetryBusy ? "Menghubungkan..." : "Masuk Mode Juri"}
+                  </button>
+                ) : null}
+                {onQuickGoogleSignIn ? (
+                  <button
+                    type="button"
+                    disabled={authRetryBusy}
+                    onClick={onQuickGoogleSignIn}
+                    className="flex-1 border border-[#111827] hover:bg-white bg-white text-[#111827] text-xs font-medium py-2 px-3 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                  >
+                    Masuk dengan Google
+                  </button>
+                ) : null}
+                {onDismissPendingAuth ? (
+                  <button
+                    type="button"
+                    disabled={authRetryBusy}
+                    onClick={onDismissPendingAuth}
+                    className="border border-[#E5E7EB] hover:border-[#111827] bg-white text-[#6B7280] text-xs py-2 px-2.5 cursor-pointer"
+                  >
+                    Tutup
+                  </button>
+                ) : null}
+              </div>
+            </section>
+          ) : null}
+
           {turns.length === 0 && !pendingPlan ? (
             <div className="pt-3 space-y-4">
               <div className="space-y-1.5">
@@ -905,7 +974,7 @@ export function RightNarrationPanel({
         {!isAuthenticated && !composerOnly && !mobileMode ? (
           <div className="px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] flex items-center justify-between gap-2">
             <span className="text-[11px] text-[#4B5563]">
-              Belum terhubung ke server · Masuk untuk memakai AI &amp; sinkronisasi penuh
+              Hubungkan sesi server
             </span>
             <Link to="/masuk?stay=1" className="text-[11px] font-semibold text-[#2563EB] hover:underline shrink-0">
               Masuk

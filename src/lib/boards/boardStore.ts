@@ -79,7 +79,7 @@ function readLocalBoards(): StoredBoardRecord[] {
     const parsed = JSON.parse(raw) as unknown;
     return Array.isArray(parsed)
       ? (parsed as StoredBoardRecord[])
-          .filter((item) => !item.isDraft)
+          .filter((item) => !item.isDraft && !isBoardEmpty(item))
           .map((item) => {
             const normalizedGraph = normalizeSemanticGraph(item.graph, item.title);
             return {

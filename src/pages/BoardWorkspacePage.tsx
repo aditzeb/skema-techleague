@@ -102,6 +102,7 @@ import {
   type MobileSheetSnap,
 } from "../hooks/useMobileViewport";
 import { useAuth } from "../lib/auth";
+import { getSkemaServices } from "../lib/firebase";
 import {
   computeBoardFingerprint,
   createNewBoardRecord,
@@ -209,12 +210,33 @@ function resolveRemoteBoardId(boardId: string, uid?: string | null): string {
   return boardId;
 }
 
+function deriveBoardTitleFromPromptId(rawPrompt: string): string {
+  const cleaned = rawPrompt
+    .replace(/\$([^$]+)\$/g, "$1")
+    .replace(/^(tolong\s+)?(jelaskan|gambarkan|buatkan|ceritakan)\s+(tentang|bagaimana|cara\s+kerja|proses)?\s*/i, "")
+    .replace(/[?!.,;]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) return "Papan Baru";
+  const words = cleaned.split(/\s+/).slice(0, 7).join(" ");
+  const capped = words.length > 54 ? `${words.slice(0, 51).trimEnd()}…` : words;
+  return capped.charAt(0).toUpperCase() + capped.slice(1);
+}
+
 export function BoardWorkspacePage() {
   const { boardId: routeBoardId } = useParams<{ boardId?: string }>();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
-  const { user, profile, isJudgeMode, signOutUser } = useAuth();
+  const {
+    user,
+    profile,
+    isJudgeMode,
+    hasJudgeEnvCredentials,
+    signInWithJudgeDemo,
+    signInWithGoogle,
+    signOutUser,
+  } = useAuth();
 
   const judgeExamples = useMemo(
     () => createCompetitionExampleBoards(user?.uid ?? "judge_demo_local"),
@@ -271,6 +293,8 @@ export function BoardWorkspacePage() {
     () => judgeExamples[0]?.initialTraces ?? []
   );
   const [pendingPlan, setPendingPlan] = useState<AgentPlanProposal | null>(null);
+  const [pendingAuthProposal, setPendingAuthProposal] = useState<AgentPlanProposal | null>(null);
+  const [authRetryBusy, setAuthRetryBusy] = useState(false);
   const [externalAuthRequest, setExternalAuthRequest] = useState<ExternalAuthRequest | null>(null);
   const [externalAuthBusy, setExternalAuthBusy] = useState(false);
   const externalAuthActionRef = useRef<(() => Promise<void>) | null>(null);
@@ -689,11 +713,14 @@ export function BoardWorkspacePage() {
       const nextGraph = updater(activeGraphRef.current);
       activeGraphRef.current = nextGraph;
       const nextTitle =
-        nextGraph.title && nextGraph.title !== "Papan Tanpa Judul"
+        nextGraph.title &&
+        nextGraph.title !== "Papan Tanpa Judul" &&
+        nextGraph.title !== "Papan Baru"
           ? nextGraph.title
           : currentBoard.title;
       const nextBoard: StoredBoardRecord = {
         ...currentBoard,
+        ownerId: uidRef.current ?? currentBoard.ownerId,
         title: nextTitle,
         graph: nextGraph,
         isDraft: false,
@@ -845,12 +872,13 @@ export function BoardWorkspacePage() {
 
   // Membuat instance BeatPacer dengan sinkronisasi kursor Skema, animasi penekanan, & log TTS
   const createWorkspacePacer = useCallback(
-    (onDrained: () => void) => {
+    (onDrained: () => void, isAuthedOverride?: boolean) => {
+      const authed = isAuthedOverride ?? Boolean(user ?? getSkemaServices()?.auth.currentUser);
       const beatVoiceTraceIds = new Map<string, string>();
       return new BeatPacer({
         speed: playbackSpeedRef.current,
         voiceEnabled: voiceEnabledRef.current,
-        isAuthenticated: Boolean(user),
+        isAuthenticated: authed,
         voiceStyle: voiceStyleRef.current,
         reducedMotion: Boolean(reducedMotion),
         ttsEngine: ttsEngineRef.current ?? undefined,
@@ -1069,6 +1097,13 @@ export function BoardWorkspacePage() {
       }
       pendingPlanTraceIdsRef.current = mapIds;
 
+      // Jika juri membuka /app langsung tanpa login terlebih dahulu, aktifkan sesi server Mode Juri
+      // di latar belakang sembari menampilkan Gerbang HITL #1 untuk pertanyaan asli mereka!
+      if (!user && !getSkemaServices()?.auth.currentUser && hasJudgeEnvCredentials) {
+        void signInWithJudgeDemo();
+      }
+
+      setPendingAuthProposal(null);
       setPendingPlan(proposal);
       setAgentRunState("awaiting_plan_approval");
       setErrorMessage(null);
@@ -1078,30 +1113,67 @@ export function BoardWorkspacePage() {
     },
     [
       handleStopStreaming,
+      hasJudgeEnvCredentials,
       isStreaming,
       paintVisualRequested,
       pendingPhoto,
       pushTrace,
       selectedTargets,
+      signInWithJudgeDemo,
       speakingNarrationId,
+      user,
       voiceEnabled,
     ]
   );
 
-  // Eksekusi Nyata SETELAH Manusia Menekan "Setujui & Jalankan Agen" di Gerbang #1
+  // Eksekusi Nyata SETELAH Manusia Menekan "Setujui & Jalankan" di Gerbang #1
   const executeApprovedPlan = useCallback(
     async (proposal: AgentPlanProposal) => {
       const board = activeBoardRef.current;
       if (!board) return;
 
+      // Pastikan sesi server terautentikasi (auto-auth Mode Juri jika kredensial tersedia di .env.local).
+      // JANGAN PERNAH memalsukan jawaban offline atau membajak pertanyaan pengguna!
+      let activeUser = user ?? getSkemaServices()?.auth.currentUser ?? null;
+      if (!activeUser && hasJudgeEnvCredentials) {
+        setStatusMessage("Menghubungkan sesi server Mode Juri...");
+        try {
+          await signInWithJudgeDemo();
+          activeUser = getSkemaServices()?.auth.currentUser ?? null;
+        } catch {
+          activeUser = null;
+        }
+      }
+
+      if (!activeUser) {
+        setPendingPlan(null);
+        setPendingAuthProposal(proposal);
+        setAgentRunState("idle");
+        setStatusMessage(null);
+        setErrorMessage(null);
+        return;
+      }
+
+      uidRef.current = activeUser.uid;
       const execSpec = buildApprovedExecutionSpec(proposal);
       setVoiceEnabled(execSpec.voiceEnabled);
       voiceEnabledRef.current = execSpec.voiceEnabled;
+      setPendingAuthProposal(null);
       setPendingPlan(null);
       setAgentRunState("executing");
       setErrorMessage(null);
       setIsStreaming(true);
       setStatusMessage("Agen sedang mengeksekusi rencana yang disetujui manusia...");
+
+      // Beri judul papan dari pertanyaan asli pengguna jika masih papan baru kosong
+      if (
+        board.title === "Papan Baru" ||
+        board.title === "Papan Tanpa Judul" ||
+        board.title === "Untitled Board"
+      ) {
+        const derivedTitle = deriveBoardTitleFromPromptId(proposal.prompt);
+        mutateActiveBoardGraph((prev) => ({ ...prev, title: derivedTitle }));
+      }
 
       const traceMap = pendingPlanTraceIdsRef.current;
       if (traceMap.rencanakan_pelajaran) {
@@ -1147,8 +1219,8 @@ export function BoardWorkspacePage() {
         try {
           const uploaded = await uploadBoardPhotoAsset({
             prepared: pendingPhoto,
-            uid: user?.uid ?? null,
-            boardId: resolveRemoteBoardId(board.id, user?.uid),
+            uid: activeUser.uid,
+            boardId: resolveRemoteBoardId(board.id, activeUser.uid),
           });
           attachedPhotoPayload = {
             visualId: uploaded.visualId,
@@ -1208,170 +1280,80 @@ export function BoardWorkspacePage() {
       const drainedPromise = new Promise<void>((resolve) => {
         resolveDrain = resolve;
       });
-      const pacer = createWorkspacePacer(resolveDrain);
+      const pacer = createWorkspacePacer(resolveDrain, true);
       beatPacerRef.current = pacer;
 
       const ctrl = new AbortController();
       abortControllerRef.current = ctrl;
       ctrl.signal.addEventListener("abort", () => resolveDrain(), { once: true });
 
-      // Jalur 1: Pengguna terautentikasi di Firebase -> panggil Cloud Function `streamBoardTurn` langsung (getskema)
-      if (user) {
-        try {
-          const api = excalidrawAPIRef.current;
-          const sceneElements = api?.getSceneElements() ?? [];
-          const inkSnapshot =
-            freehandStrokeCount > 0 && api
-              ? await captureFreehandInkSnapshot(sceneElements, api.getFiles()).catch(() => undefined)
-              : undefined;
-          const boardDiff = serializeVisibleBoardDiff(
-            activeGraphRef.current,
-            sceneElements,
-            selectedElementIds,
-            []
-          );
-          streamBufferRef.current = new NdjsonStreamBuffer();
-          let opCount = 0;
-
-          const res = await streamBoardTurnRemote(
-            {
-              boardId: resolveRemoteBoardId(board.id, user.uid),
-              prompt: execSpec.prompt,
-              mode: proposal.mode,
-              templateId: proposal.templateId,
-              uiLanguage: "id",
-              turnNumber: turnCounterRef.current++,
-              paintVisualRequested: execSpec.paintVisualRequested,
-              attachedPhoto: attachedPhotoPayload,
-              boardDiff,
-              inkSnapshotDataUrl: inkSnapshot?.dataUrl,
-            },
-            {
-              signal: ctrl.signal,
-              onChunk: (chunk) => {
-                if (chunk.type === "ndjson" && chunk.delta) {
-                  const ops = streamBufferRef.current.push(chunk.delta);
-                  opCount += ops.length;
-                  pacer.pushOps(ops);
-                } else if (chunk.type === "title" && chunk.title) {
-                  mutateActiveBoardGraph((prev) => ({
-                    ...prev,
-                    title: sanitizePlainTitle(chunk.title!) || prev.title,
-                  }));
-                }
-              },
-            }
-          );
-
-          const flushed = streamBufferRef.current.flush();
-          opCount += flushed.length;
-          if (flushed.length > 0) pacer.pushOps(flushed);
-          pacer.finishStream();
-          await drainedPromise;
-
-          if (!ctrl.signal.aborted && !res.aborted) {
-            mutateActiveBoardGraph((prev) => markAllPlanStepsDone(prev), true);
-            updateTraceStatus(canvasTraceId, "Selesai", {
-              approvedByHuman: true,
-              resultSummary: `${opCount} operasi kanvas digambar`,
-            });
-            setAgentRunState("completed");
-          }
-        } catch (err) {
-          if (!ctrl.signal.aborted) {
-            const msg = err instanceof Error ? err.message : "Gagal menjalankan agen.";
-            setErrorMessage(msg);
-            updateTraceStatus(canvasTraceId, "Gagal", { resultSummary: msg });
-            setAgentRunState("idle");
-          }
-        } finally {
-          setIsStreaming(false);
-          setStatusMessage(null);
-          setPaintVisualRequested(false);
-          abortControllerRef.current = null;
-          activeCanvasTraceIdRef.current = null;
-        }
-        return;
-      }
-
-      // Jalur 2: Mode Juri Lokal (tanpa login Google) -> eksekusi cabang visual interaktif + suara ID lokal
+      // Panggil Cloud Function `streamBoardTurn` langsung pada server getskema
       try {
-        const suffix = Date.now().toString(36).slice(-4);
-        const targetAnchor =
-          selectedTargets[0]?.id ?? Object.keys(activeGraphRef.current.nodes).at(-1);
-        const branchNodeId = `simpul_juri_${suffix}`;
-        const takeawayId = `intisari_juri_${suffix}`;
-        const shortTopic = sanitizePlainTitle(proposal.prompt).slice(0, 48) || "Cabang Penjelasan";
+        const api = excalidrawAPIRef.current;
+        const sceneElements = api?.getSceneElements() ?? [];
+        const inkSnapshot =
+          freehandStrokeCount > 0 && api
+            ? await captureFreehandInkSnapshot(sceneElements, api.getFiles()).catch(() => undefined)
+            : undefined;
+        const boardDiff = serializeVisibleBoardDiff(
+          activeGraphRef.current,
+          sceneElements,
+          selectedElementIds,
+          []
+        );
+        streamBufferRef.current = new NdjsonStreamBuffer();
+        let opCount = 0;
 
-        const demoOps: CanvasOp[] = [
+        const res = await streamBoardTurnRemote(
           {
-            op: "node",
-            id: branchNodeId,
-            label: shortTopic,
-            subtitle: "Dibuat setelah persetujuan Gerbang HITL #1",
-            kind: "box",
-            emphasis: "accent",
-          },
-          ...(targetAnchor
-            ? [
-                {
-                  op: "edge" as const,
-                  from: targetAnchor,
-                  to: branchNodeId,
-                  label: "Cabang HITL",
-                  style: "highlight" as const,
-                },
-              ]
-            : []),
-          {
-            op: "narrate",
-            lang: "id-ID",
-            text: `Rencana disetujui manusia. Agen menambahkan simpul "${shortTopic}" langsung pada papan dan menghubungkannya dengan konteks yang aktif.`,
-            targetId: branchNodeId,
-            stepIndex: 0,
+            boardId: resolveRemoteBoardId(board.id, activeUser.uid),
+            prompt: execSpec.prompt,
+            mode: proposal.mode,
+            templateId: proposal.templateId,
+            uiLanguage: "id",
+            turnNumber: turnCounterRef.current++,
+            paintVisualRequested: execSpec.paintVisualRequested,
+            attachedPhoto: attachedPhotoPayload,
+            boardDiff,
+            inkSnapshotDataUrl: inkSnapshot?.dataUrl,
           },
           {
-            op: "takeaway",
-            id: takeawayId,
-            heading: "Verifikasi Kolaborasi Manusia & Agen",
-            body: "Untuk generasi AI langsung dari Cloud Functions getskema dengan topik bebas, masuk dengan Google di bilah kiri atau aktifkan kredensial .env.local.",
-            pillTitle: "Mode Uji Juri",
-            tone: "cobalt",
-          },
-          {
-            op: "edge",
-            from: branchNodeId,
-            to: takeawayId,
-            style: "dashed",
-          },
-          {
-            op: "emphasize",
-            id: `emp_juri_${suffix}`,
-            targetId: branchNodeId,
-            kind: "circle",
-            color: "vermilion",
-            beatIndex: 1,
-          },
-          {
-            op: "narrate",
-            lang: "id-ID",
-            text: "Seluruh pemanggilan tool dan durasinya tercatat pada Panel Aktivitas Agen di atas. Anda juga dapat langsung menguji ekspor Video MP4 dan PDF A4 sekarang.",
-            targetId: takeawayId,
-            stepIndex: 1,
-          },
-        ];
+            signal: ctrl.signal,
+            onChunk: (chunk) => {
+              if (chunk.type === "ndjson" && chunk.delta) {
+                const ops = streamBufferRef.current.push(chunk.delta);
+                opCount += ops.length;
+                pacer.pushOps(ops);
+              } else if (chunk.type === "title" && chunk.title) {
+                mutateActiveBoardGraph((prev) => ({
+                  ...prev,
+                  title: sanitizePlainTitle(chunk.title!) || prev.title,
+                }));
+              }
+            },
+          }
+        );
 
-        pacer.pushOps(demoOps);
+        const flushed = streamBufferRef.current.flush();
+        opCount += flushed.length;
+        if (flushed.length > 0) pacer.pushOps(flushed);
         pacer.finishStream();
         await drainedPromise;
 
-        if (!ctrl.signal.aborted) {
+        if (!ctrl.signal.aborted && !res.aborted) {
           mutateActiveBoardGraph((prev) => markAllPlanStepsDone(prev), true);
           updateTraceStatus(canvasTraceId, "Selesai", {
             approvedByHuman: true,
-            resultSummary: `${demoOps.length} operasi kanvas digambar`,
+            resultSummary: `${opCount} operasi kanvas digambar`,
           });
           setAgentRunState("completed");
+        }
+      } catch (err) {
+        if (!ctrl.signal.aborted) {
+          const msg = err instanceof Error ? err.message : "Gagal menjalankan agen.";
+          setErrorMessage(msg);
+          updateTraceStatus(canvasTraceId, "Gagal", { resultSummary: msg });
+          setAgentRunState("idle");
         }
       } finally {
         setIsStreaming(false);
@@ -1384,11 +1366,13 @@ export function BoardWorkspacePage() {
     [
       createWorkspacePacer,
       freehandStrokeCount,
+      hasJudgeEnvCredentials,
       mutateActiveBoardGraph,
       pendingPhoto,
       pushTrace,
       selectedElementIds,
       selectedTargets,
+      signInWithJudgeDemo,
       updateTraceStatus,
       user,
     ]
@@ -1600,11 +1584,17 @@ export function BoardWorkspacePage() {
   const handleCreateBoard = () => {
     if (isStreaming) handleStopStreaming();
     setPendingPlan(null);
+    setPendingAuthProposal(null);
+    if (draftBoard && activeBoardId === draftBoard.id && isBoardEmpty(draftBoard)) {
+      setPromptValue("");
+      promptInputRef.current?.focus();
+      return;
+    }
     setAgentTraces([]);
     setAgentRunState("idle");
     const fresh = createNewBoardRecord({
       ownerId: user?.uid ?? "judge_demo_local",
-      title: "Papan Tanpa Judul",
+      title: "Papan Baru",
       mode: activeBoard?.mode ?? "fast_draw",
       templateId: activeBoard?.templateId ?? "teaching_classroom",
       isDraft: true,
@@ -1847,6 +1837,38 @@ export function BoardWorkspacePage() {
         );
       }}
       onClearAgentTraces={() => setAgentTraces([])}
+      pendingAuthPrompt={pendingAuthProposal?.prompt ?? null}
+      authRetryBusy={authRetryBusy}
+      onQuickJudgeSignIn={() => {
+        if (!pendingAuthProposal) return;
+        const savedProposal = pendingAuthProposal;
+        setAuthRetryBusy(true);
+        void signInWithJudgeDemo()
+          .then((res) => {
+            if (res.authenticatedBackend) {
+              setPendingAuthProposal(null);
+              void executeApprovedPlan(savedProposal);
+            } else {
+              setErrorMessage("Sesi server Mode Juri belum tersedia. Silakan masuk dengan Google.");
+            }
+          })
+          .finally(() => setAuthRetryBusy(false));
+      }}
+      onQuickGoogleSignIn={() => {
+        if (!pendingAuthProposal) return;
+        const savedProposal = pendingAuthProposal;
+        setAuthRetryBusy(true);
+        void signInWithGoogle()
+          .then(() => {
+            setPendingAuthProposal(null);
+            void executeApprovedPlan(savedProposal);
+          })
+          .catch((err) => {
+            setErrorMessage(err instanceof Error ? err.message : "Gagal masuk dengan Google.");
+          })
+          .finally(() => setAuthRetryBusy(false));
+      }}
+      onDismissPendingAuth={() => setPendingAuthProposal(null)}
       onPromptChange={setPromptValue}
       onTogglePaintVisual={() => setPaintVisualRequested((p) => !p)}
       onToggleVoice={() => setVoiceEnabled((p) => !p)}
@@ -2302,7 +2324,7 @@ export function BoardWorkspacePage() {
         initialTab={exportModalTab}
         graph={activeBoard?.graph ?? createEmptySemanticGraph()}
         direction={activeModeSpec.layoutDirection === "DOWN" ? "TD" : "LR"}
-        modeLabel={activeBoard?.mode === "deep_plan" ? "Rencana Mendalam" : "Gambar Cepat"}
+        modeLabel={activeBoard?.mode === "deep_plan" ? "Rencana Mendalam" : "Sketsa Cepat"}
         templateLabel={activeModeSpec.label}
         onClose={() => setExportModalOpen(false)}
         onDownloadPng={handleExportPng}
