@@ -40,4 +40,4 @@ Seluruh pemrosesan AI berjalan aman di server backend (`getskema`, region `asia-
 
 ## 3. Penggunaan AI Saat Pengembangan
 
-Selama proses pembuatan **Skema — Edisi Tech League GDGoC IPB**, asisten pengkodean AI dipakai sebagai alat bantu di bawah kendali penuh pengembang (**Art Rotinsulu — Universitas Kristen Indonesia Tomohon**) untuk mempercepat penulisan kode antarmuka, pengecekan tipe TypeScript, audit keamanan file sensitif, dan penyusunan dokumentasi. Seluruh rancangan fitur, alur kendali manusia, aset resmi tim/kampus, serta pengujian akhir diverifikasi langsung oleh tim peserta.
+Selama proses pembuatan **Skema — Edisi Tech League GDGoC IPB**, asisten pengkodean AI dipakai sebagai alat bantu di bawah kendali penuh pengembang (**Tim CAG — Universitas Klabat & Universitas Kristen Indonesia Tomohon**) untuk mempercepat penulisan kode antarmuka, pengecekan tipe TypeScript, audit keamanan file sensitif, dan penyusunan dokumentasi. Seluruh rancangan fitur, alur kendali manusia, aset resmi tim/kampus, serta pengujian akhir diverifikasi langsung oleh tim peserta.

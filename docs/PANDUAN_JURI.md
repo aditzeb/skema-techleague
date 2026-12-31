@@ -25,7 +25,7 @@ Gunakan panduan ini di **[https://skema-techleague.web.app](https://skema-techle
 ### Menit 1 — Beranda Langsung Ketik & Demo Izin AI (`/`)
 1. Buka **[https://skema-techleague.web.app](https://skema-techleague.web.app)**.
 2. Di seksi **Demo Izin AI**, ubah centang langkah lalu klik **`Setujui & Jalankan`** untuk melihat kursor `Skema` memasang pin satu per satu di atas foto daun.
-3. Gulir ke bawah untuk memeriksa **4 Pilar Agen AI**, **8 Fitur AI**, **4 Hasil Siap Pakai**, dan kartu **Tim Pengembang** (**Art Rotinsulu — Universitas Kristen Indonesia Tomohon** beserta logo resmi UKIT).
+3. Gulir ke bawah untuk memeriksa **4 Pilar Agen AI**, **8 Fitur AI**, **4 Hasil Siap Pakai**, dan seksi **Tim CAG** (kolaborasi **Universitas Klabat** & **Universitas Kristen Indonesia Tomohon** beserta 3 anggota inti, logo resmi kedua kampus, tautan LinkedIn, serta kartu **Advisor**).
 
 ### Menit 2 — Input Langsung di Hero → Auto-Auth Mode Juri & HITL #1
 1. Kembali ke atas beranda, klik chip **`Rumus energi kinetik`** (atau ketik pertanyaan Anda sendiri), lalu klik **`Jelaskan →`**.

@@ -383,7 +383,7 @@ export function ExportVideoModal({
                     disabled={rendering}
                     value={customCornerLabel}
                     onChange={(e) => setCustomCornerLabel(e.target.value)}
-                    placeholder="mis. Skema · UKIT · Biologi Kelas 10"
+                    placeholder="mis. Skema · Tim CAG · Biologi Kelas 10"
                     className="w-full h-8 rounded-md border border-[#E5E7EB] focus:border-[#2563EB] px-2.5 text-xs text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none"
                   />
                 ) : null}

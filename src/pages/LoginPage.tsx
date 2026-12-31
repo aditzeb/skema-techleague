@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { SkemaLogo } from "../components/shared/SkemaLogo";
-import { COMPETITION_INSTITUTION } from "../data/team";
+import { COMPETITION_INSTITUTION, TEAM_NAME, TEAM_UNIVERSITIES } from "../data/team";
 import { formatSkemaAuthErrorId, useAuth } from "../lib/auth";
 import { resolveTransition, TRANSITION_SMOOTH_SETTLE } from "../lib/motion";
 
@@ -171,15 +171,23 @@ export function LoginPage() {
           </div>
 
           <div className="flex items-center gap-3 pt-2">
-            <img
-              src={COMPETITION_INSTITUTION.logoUrl}
-              alt="Logo Resmi Universitas Kristen Indonesia Tomohon"
-              className="w-10 h-10 object-contain shrink-0"
-            />
-            <div className="text-xs">
-              <p className="font-semibold text-[#111827]">{COMPETITION_INSTITUTION.name}</p>
-              <p className="font-mono text-[10.5px] text-[#6B7280]">
-                {COMPETITION_INSTITUTION.event} · {COMPETITION_INSTITUTION.track}
+            <div className="flex items-center gap-1.5 shrink-0">
+              {TEAM_UNIVERSITIES.map((uni) => (
+                <img
+                  key={uni.id}
+                  src={uni.logoUrl}
+                  alt={`Logo Resmi ${uni.name}`}
+                  title={uni.name}
+                  className="w-9 h-9 object-contain shrink-0"
+                />
+              ))}
+            </div>
+            <div className="text-xs min-w-0">
+              <p className="font-semibold text-[#111827]">
+                {TEAM_NAME} · {COMPETITION_INSTITUTION.event}
+              </p>
+              <p className="font-mono text-[10.5px] text-[#6B7280] leading-snug">
+                {COMPETITION_INSTITUTION.collaborationLabel}
               </p>
             </div>
           </div>

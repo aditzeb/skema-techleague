@@ -350,7 +350,7 @@ export const ID_TRANSLATIONS = {
       voiceOff: "Suara Mati",
       madeWith: "Skema · Edisi Tech League GDGoC IPB",
       createFree: "Buka Ruang Kerja Skema",
-      eduPromo: "Karya Software Development · Universitas Kristen Indonesia Tomohon",
+      eduPromo: "Karya Tim CAG · Software Development · Universitas Klabat & UKIT",
       activeRecall: "CEK PEMAHAMAN MANDIRI",
       testUnderstanding: "Uji pemahaman Anda",
       loading: "Memuat putar ulang visual Skema...",

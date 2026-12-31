@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { SkemaLogo } from "../shared/SkemaLogo";
 import { ModeIcon } from "../shared/ModeIcon";
-import { COMPETITION_INSTITUTION } from "../../data/team";
+import { TEAM_UNIVERSITIES } from "../../data/team";
 import type { CompetitionExampleMeta } from "../../data/competitionExamples";
 import { useLanguage } from "../../lib/i18n";
 import { isBoardEmpty, type StoredBoardRecord } from "../../lib/boards/boardStore";
@@ -152,11 +152,15 @@ export function LeftBoardRail({
         </button>
 
         <div className="mt-auto flex flex-col items-center gap-2 pt-2">
-          <img
-            src={COMPETITION_INSTITUTION.logoUrl}
-            alt="Logo UKIT"
-            className="w-7 h-7 object-contain"
-          />
+          {TEAM_UNIVERSITIES.map((uni) => (
+            <img
+              key={uni.id}
+              src={uni.logoUrl}
+              alt={`Logo Resmi ${uni.name}`}
+              title={uni.name}
+              className="w-6 h-6 object-contain"
+            />
+          ))}
         </div>
       </aside>
     );

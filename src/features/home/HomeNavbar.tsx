@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SkemaLogo } from "../../components/shared/SkemaLogo";
-import { COMPETITION_INSTITUTION } from "../../data/team";
+import { COMPETITION_INSTITUTION, TEAM_NAME } from "../../data/team";
 import { useAuth } from "../../lib/auth";
 
 const NAV_LINKS = [
@@ -36,7 +36,7 @@ export function HomeNavbar() {
             <SkemaLogo variant="light" height={24} />
           </Link>
           <span className="hidden md:inline-flex items-center px-2 py-0.5 border border-[#E5E7EB] bg-[#FAF9F6] font-mono text-[10px] text-[#4B5563] whitespace-nowrap">
-            Edisi Tech League · Software Development
+            {TEAM_NAME} · Tech League GDGoC IPB
           </span>
         </div>
 
@@ -121,7 +121,7 @@ export function HomeNavbar() {
           className="lg:hidden border-t border-[#E5E7EB] bg-white px-4 py-3 space-y-1"
         >
           <p className="font-mono text-[10px] uppercase tracking-wider text-[#6B7280] pb-1.5 border-b border-[#F3F4F6]">
-            Edisi Tech League · Software Development
+            {TEAM_NAME} · Tech League · Software Development
           </p>
           {NAV_LINKS.map((item) => (
             <a

@@ -1,27 +1,36 @@
 import { Link } from "react-router-dom";
 import { SkemaLogo } from "../../components/shared/SkemaLogo";
-import { COMPETITION_INSTITUTION } from "../../data/team";
+import { COMPETITION_INSTITUTION, TEAM_NAME, TEAM_UNIVERSITIES } from "../../data/team";
 
 export function HomeFooter() {
   return (
     <footer className="bg-white py-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <SkemaLogo variant="light" height={22} />
             <span className="text-[#D1D5DB]" aria-hidden="true">|</span>
-            <img
-              src={COMPETITION_INSTITUTION.logoUrl}
-              alt="Logo Resmi Universitas Kristen Indonesia Tomohon"
-              className="w-7 h-7 object-contain"
-            />
+            <div className="inline-flex items-center gap-2">
+              {TEAM_UNIVERSITIES.map((uni) => (
+                <img
+                  key={uni.id}
+                  src={uni.logoUrl}
+                  alt={`Logo Resmi ${uni.name}`}
+                  title={uni.name}
+                  className="w-7 h-7 object-contain shrink-0"
+                />
+              ))}
+              <span className="font-mono text-[11px] font-semibold text-[#374151] pl-0.5">
+                {TEAM_NAME}
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-[#4B5563]">
             <a
               href={COMPETITION_INSTITUTION.repoUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-[#111827] transition-colors"
             >
               GitHub ↗
@@ -43,7 +52,7 @@ export function HomeFooter() {
 
         <div className="pt-5 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B7280]">
           <p>
-            Skema · Cabang Software Development · Tech League GDGoC IPB · Universitas Kristen Indonesia Tomohon
+            Skema oleh {TEAM_NAME} · Cabang Software Development · Tech League GDGoC IPB
           </p>
           <p className="font-mono text-[11px] text-[#6B7280]">
             skema-techleague.web.app

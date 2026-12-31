@@ -132,8 +132,8 @@ flowchart TD
 skema-techleague/
 ├── public/
 │   ├── demos/                # Foto sampel (daun hijau & anatomi)
-│   ├── logos/                # Logo resmi Universitas Kristen Indonesia Tomohon
-│   └── team/                 # Foto profil resmi tim peserta
+│   ├── logos/                # Logo resmi Universitas Klabat (UNKLAB) & UKIT
+│   └── team/                 # Foto profil resmi anggota Tim CAG
 ├── src/
 │   ├── data/                 # Data tim (team.ts) & 3 papan contoh siap uji
 │   ├── features/
@@ -182,26 +182,30 @@ Checklist penilaian lengkap tersedia di [`docs/PANDUAN_JURI.md`](./docs/PANDUAN_
 
 ---
 
-## Tim Pengembang
+## Tim Pengembang — Tim CAG
 
 <table>
   <tr>
-    <td width="84" align="center" valign="middle">
-      <img src="./public/logos/ukit-official.png" alt="Logo Resmi Universitas Kristen Indonesia Tomohon" width="60" />
+    <td width="144" align="center" valign="middle">
+      <img src="./public/logos/unklab-official.png" alt="Logo Resmi Universitas Klabat" width="54" />
+      &nbsp;&nbsp;
+      <img src="./public/logos/ukit-official.png" alt="Logo Resmi Universitas Kristen Indonesia Tomohon" width="54" />
     </td>
     <td valign="middle">
-      <strong>Universitas Kristen Indonesia Tomohon (UKIT)</strong><br />
+      <strong>Tim CAG — Kolaborasi Universitas Klabat &amp; Universitas Kristen Indonesia Tomohon</strong><br />
       Cabang <em>Software Development</em> · Tech League GDGoC IPB<br />
       Live App: <a href="https://skema-techleague.web.app">skema-techleague.web.app</a>
     </td>
   </tr>
 </table>
 
-| Nama | Peran | Institusi | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Art Rotinsulu** | Ketua Tim & Software Engineer | Universitas Kristen Indonesia Tomohon | [@aditzeb](https://github.com/aditzeb) |
+| Nama | Peran | Program Studi &amp; NIM | Kampus | Profil |
+| :--- | :--- | :--- | :--- | :---: |
+| **Grantly Antonio Edward Sorongan** | Fullstack Developer &amp; Team Lead | `Informatika` (`105022310044`) | **Universitas Klabat** | [LinkedIn](https://www.linkedin.com/in/grantly-antonio-edward-sorongan-87109b349/) |
+| **Cintami Kirana Samsini** | UI/UX Designer | `Informatika` (`105022310002`) | **Universitas Klabat** | [LinkedIn](https://www.linkedin.com/in/cintami-kirana-samsini-9909a2251/) |
+| **Art Abraham Rotinsulu** | Product Owner &amp; Business Analyst | `Manajemen` (`2608015007`) | **Universitas Kristen Indonesia Tomohon** | [LinkedIn](https://www.linkedin.com/in/artrotinsulu/) |
 
-<sub>Untuk menambahkan anggota tim berikutnya di `src/data/team.ts` dan `public/team/`, ikuti panduan ringkas di [`CONTRIBUTING.md`](./CONTRIBUTING.md).</sub>
+**Advisor:** **Ananda Aditya** — [LinkedIn](https://www.linkedin.com/in/aditzeb/)
 
 ---
 
@@ -235,5 +239,5 @@ pnpm run build
 - [`docs/ARSITEKTUR.md`](./docs/ARSITEKTUR.md) — Sequence diagram lengkap, keamanan repositori publik, dan strategi penanganan galat.
 - [`docs/PANDUAN_JURI.md`](./docs/PANDUAN_JURI.md) — Checklist uji 5 menit per rubrik penjurian.
 - [`docs/DEKLARASI_AI_LIBRARY.md`](./docs/DEKLARASI_AI_LIBRARY.md) — Daftar pustaka open-source & deklarasi transparan penggunaan AI.
-- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Panduan kontribusi & penambahan profil anggota tim.
-- [`LICENSE`](./LICENSE) — Lisensi MIT © 2026 Art Rotinsulu · Universitas Kristen Indonesia Tomohon.
+- [`CONTRIBUTING.md`](./CONTRIBUTING.md) — Panduan kontribusi & pembaruan profil Tim CAG.
+- [`LICENSE`](./LICENSE) — Lisensi MIT © 2026 Tim CAG · Universitas Klabat & Universitas Kristen Indonesia Tomohon.

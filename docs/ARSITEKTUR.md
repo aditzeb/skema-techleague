@@ -106,7 +106,7 @@ sequenceDiagram
 | **Token LaTeX rusak / tidak seimbang dari AI** | `latexSanitizer` & `sanitizePlainTitle` menormalisasi `\times`, `\frac`, `\cdots`, dan kurung kurawal sebelum render | Rumus KaTeX tetap tampil rapi dan `mathToSpokenText` tetap membaca utuh tanpa simbol mentah |
 | **Koneksi terputus saat penyimpanan papan** | `QuotaSafePersistenceController` menyimpan cache lokal segera (debounce 500ms) dan mensinkronkan Firestore terkelola | Pekerjaan pengguna tidak hilang; status simpan menampilkan indikator jujur |
 | **Aset gambar tidak tersedia di Incognito** | Halaman `/r/:shareId` memanggil `hydrateVisualBinaryFile` melalui `/api/replay-asset/**` dan `addFiles()` sebelum `updateScene()` | Foto dan pin selalu tampil lengkap pada perangkat siswa tanpa login |
-| **Foto tim belum terpasang (anggota baru)** | `TeamPhotoFrame` menangani `onError` secara elegan | Otomatis beralih ke bingkai potret inisial monokrom tanpa gambar pecah |
+| **Foto anggota atau Advisor belum terpasang** | `TeamPhotoFrame` & `AdvisorAvatar` menangani `onError` dan `photoUrl` opsional secara elegan | Otomatis menampilkan bingkai inisial monokrom tanpa gambar pecah |
 
 ---
 
